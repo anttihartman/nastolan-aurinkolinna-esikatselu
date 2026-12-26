@@ -10,20 +10,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=3">
-  <script src="./js/main.js?v=3" defer></script>
+  <link rel="stylesheet" href="./css/styles.css?v=6">
+  <script src="./js/main.js?v=6" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Siirry pääsisältöön</a>
 
   <div class="preview-ribbon" role="note">
-    <strong>Esikatseluversio:</strong> Uudistettu <code>nastolanaurinkolinna.fi/linnagym</code> — Room4u Oy:n kuntosalisivu.
+    <strong>Esikatselu</strong> · <code>nastolanaurinkolinna.fi/linnagym</code>
   </div>
 
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="./index.html" class="brand">
-        <img src="./images/logo-vaalea.png" alt="Nastolan Aurinkolinna" class="brand__logo" width="74" height="44">
+        <picture>
+          <source srcset="./images/logo-tumma.png" media="(prefers-color-scheme: dark)">
+          <img src="./images/logo-vaalea.png" alt="Nastolan Aurinkolinna" class="brand__logo" width="74" height="44">
+        </picture>
         <span class="brand__meta">
           <span class="brand__name">Nastolan Aurinkolinna</span>
           <span class="brand__sub">As. Oy Nastolan Aurinkola · 1924</span>

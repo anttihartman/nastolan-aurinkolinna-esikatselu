@@ -276,8 +276,8 @@ p {
 .preview-ribbon {
   background: var(--pine-900);
   color: var(--ink-on-dark);
-  font-size: 0.82rem;
-  padding: 0.45rem 1rem;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.75rem;
   text-align: center;
   border-bottom: 1px solid rgba(213, 171, 84, 0.3);
   overflow-wrap: anywhere;
@@ -319,15 +319,16 @@ p {
   min-width: 0;
 }
 
+.brand picture {
+  flex-shrink: 0;
+}
+
 .brand__logo {
   height: 40px;
   width: auto;
   object-fit: contain;
   flex-shrink: 0;
-  background: #fffdf8;
-  padding: 3px 6px;
-  border-radius: 7px;
-  box-shadow: 0 1px 3px rgba(21, 29, 26, 0.1);
+  border-radius: 6px;
 }
 
 .brand__meta {
@@ -679,59 +680,117 @@ p {
 }
 
 /* ==========================================================================
-   Hero Section (Full-bleed Architectural Photography)
+   Hero Section — Mobile: Bright Unobstructed Photo Above Text Band
+                  Desktop: Full-Bleed Panoramic Photo with Soft Bottom Scrim
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: clamp(540px, 78svh, 760px);
-  display: grid;
-  align-items: end;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background: var(--bg-dark);
   color: #fff;
 }
 
-.hero--subpage {
-  min-height: clamp(340px, 46svh, 480px);
+.hero__media {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 50svh, 440px);
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
-.hero__media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+.hero__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero--subpage .hero__media {
+  height: clamp(230px, 38svh, 340px);
 }
 
 .hero__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: 58% 34%;
 }
 
 .hero__scrim {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(16, 24, 20, 0.22) 0%, rgba(16, 24, 20, 0.45) 45%, rgba(16, 24, 20, 0.88) 100%),
-    linear-gradient(90deg, rgba(16, 24, 20, 0.72) 0%, rgba(16, 24, 20, 0.15) 65%);
+  /* Mobile: keep sky, castle facade, arches & sunlit lawn 100% bright; soft edge blend only at very bottom */
+  background: linear-gradient(
+    180deg,
+    rgba(21, 29, 26, 0) 0%,
+    rgba(21, 29, 26, 0) 78%,
+    rgba(21, 29, 26, 0.5) 92%,
+    var(--bg-dark) 100%
+  );
 }
 
 .hero__content {
   position: relative;
   z-index: 1;
-  padding-block: clamp(3rem, 6vw, 5rem);
+  padding-block: 1.25rem 2.25rem;
   max-width: 780px;
+}
+
+.hero__content .btn-group {
+  gap: 0.65rem;
+}
+
+.hero__content h1 {
+  font-size: clamp(2rem, 6.2vw, 3.85rem);
+  margin-bottom: 0.75rem;
 }
 
 .hero__eyebrow {
   color: var(--sun-400);
+  margin-bottom: 0.55rem;
 }
 
 .hero__lead {
-  font-size: clamp(1.06rem, 1.6vw, 1.28rem);
+  font-size: clamp(0.98rem, 1.5vw, 1.2rem);
   color: rgba(244, 240, 230, 0.92);
-  margin-bottom: 1.85rem;
-  max-width: 58ch;
+  margin-bottom: 1.35rem;
+  max-width: 56ch;
+}
+
+@media (min-width: 860px) {
+  .hero {
+    display: grid;
+    align-items: end;
+    min-height: clamp(560px, 80svh, 780px);
+  }
+
+  .hero--subpage {
+    min-height: clamp(380px, 50svh, 520px);
+  }
+
+  .hero__media,
+  .hero--subpage .hero__media {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .hero__img {
+    object-position: center 40%;
+  }
+
+  .hero__scrim {
+    /* Desktop: keep upper castle sunlit, darken gently only behind bottom-left copy */
+    background:
+      linear-gradient(180deg, rgba(16, 24, 20, 0.04) 0%, rgba(16, 24, 20, 0.12) 48%, rgba(16, 24, 20, 0.84) 100%),
+      linear-gradient(90deg, rgba(16, 24, 20, 0.62) 0%, rgba(16, 24, 20, 0.08) 58%);
+  }
+
+  .hero__content {
+    padding-block: clamp(3rem, 6vw, 4.75rem);
+  }
 }
 
 /* ==========================================================================

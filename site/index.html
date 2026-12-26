@@ -10,20 +10,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=5">
-  <script src="./js/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="./css/styles.css?v=6">
+  <script src="./js/main.js?v=6" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Siirry pääsisältöön</a>
 
   <div class="preview-ribbon" role="note">
-    <strong>Esikatseluversio:</strong> Uudistettu <code>nastolanaurinkolinna.fi</code> — paikallinen luonnos tarkastelua varten (ei vielä julkaistu).
+    <strong>Esikatselu</strong> · <code>nastolanaurinkolinna.fi</code>
   </div>
 
   <header class="site-header">
     <div class="container site-header__inner">
       <a href="./index.html" class="brand">
-        <img src="./images/logo-vaalea.png" alt="Nastolan Aurinkolinna" class="brand__logo" width="74" height="44">
+        <picture>
+          <source srcset="./images/logo-tumma.png" media="(prefers-color-scheme: dark)">
+          <img src="./images/logo-vaalea.png" alt="Nastolan Aurinkolinna" class="brand__logo" width="74" height="44">
+        </picture>
         <span class="brand__meta">
           <span class="brand__name">Nastolan Aurinkolinna</span>
           <span class="brand__sub">As. Oy Nastolan Aurinkola · 1924</span>
@@ -86,25 +89,27 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero__media">
-        <img src="./images/ulkokuva.jpg"
-             alt="Nastolan Aurinkolinnan keltainen jugendjulkisivu, vihreä peltikatto, valkoinen pergola ja mäntypuut aurinkoisena kesäpäivänä"
-             class="hero__img"
-             fetchpriority="high"
-             width="1200"
-             height="801">
+        <picture>
+          <source srcset="./images/ulkokuva.jpg" media="(min-width: 860px)">
+          <img src="./images/hero-aurinkolinna.jpg"
+               alt="Nastolan Aurinkolinnan keltainen jugendjulkisivu, vihreä katto, torni ja valkoiset balustradikaiteet aurinkoisena kesäpäivänä"
+               class="hero__img"
+               fetchpriority="high"
+               width="1816"
+               height="1021">
+        </picture>
         <div class="hero__scrim" aria-hidden="true"></div>
       </div>
       <div class="container hero__content">
-        <span class="eyebrow hero__eyebrow">Asunto Oy Nastolan Aurinkola · Nastola</span>
+        <span class="eyebrow hero__eyebrow">Asunto Oy Nastolan Aurinkola · Est. 1924</span>
         <h1 id="page-heading" tabindex="-1">Vuosisatainen jugendlinna Salpausselän harjulla</h1>
         <p class="hero__lead">
-          Vuonna 1924 valmistunut, rakkaudella saneerattu arvokiinteistö ja palkittu yhteisöllinen taloyhtiö.
-          Linnan historiallisten seinien suojissa toimivat myös alueen asukkaita ja vieraita palvelevat yritykset —
-          muun muassa Room4u Oy:n <strong>LinnaGym</strong> ja vuokrattava <strong>saunaosasto</strong>.
+          Palkittu, yhteisöllinen taloyhtiö Nastolassa — sekä koti Room4u Oy:n <strong>LinnaGymille</strong>
+          ja vuokrattavalle <strong>saunaosastolle</strong>.
         </p>
         <div class="btn-group">
-          <a href="./linnagym.html" class="btn btn--gold">Tutustu LinnaGymiin</a>
-          <a href="./sauna.html" class="btn btn--outline-light">Vuokrattava saunaosasto</a>
+          <a href="./linnagym.html" class="btn btn--gold">LinnaGym</a>
+          <a href="./sauna.html#varaa-sauna" class="btn btn--outline-light">Varaa saunaosasto</a>
           <a href="./historia.html" class="btn btn--outline-light">Linnan tarina</a>
         </div>
       </div>
