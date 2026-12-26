@@ -1,44 +1,52 @@
 /* ==========================================================================
    Nastolan Aurinkolinna — Saunaosaston suoravaraus (Room4u Oy)
-   Muokkaa alla olevat hinnat ja kalenteriasetukset täsmälleen Room4u:n
-   suoravaraushinnaston mukaisiksi ennen lopullista julkaisua.
+   Täsmälleen SaunaOnline.fi:n mukainen hinnoittelu (sis. ALV):
+   - Su–To: 08–16 min 2 h 100 €, 16–24 min 2 h 150 €, lisätunnit 50 €/h (max 400 €/450 €, koko pv 800 €)
+   - Pe–La: 08–16 min 4 h 200 €, 16–24 min 4 h 300 €, lisätunnit 50 €/h (max 400 €/500 €, koko pv 800 €)
+   - Lisäpalvelut: Poreallas 150,00 €, Pyyhevuokra 4,99 €/kpl
    ========================================================================== */
 
 (() => {
   const widget = document.getElementById('sauna-booking-app');
   if (!widget) return;
 
-  // Keskitetty hinnasto ja säännöt (helppo päivittää yhdestä paikasta!)
   const SAUNA_CONFIG = {
     openHour: 8,
     closeHour: 24,
-    minLeadHours: 24,
+    eveningStartHour: 16,
     maxGuests: 12,
-    weekday: {
+    extraHourPrice: 50,
+    fullDayCap: 800,
+    // Su–To (sunnuntai–torstai): min 2 h
+    sunThu: {
       minHours: 2,
-      basePrice: 99,     // Alkaen 99 € (2 h arkisin ma–to) — muokkaa tarkka hinta
-      extraHourPrice: 35 // Lisätunti arkisin — muokkaa tarkka hinta
+      dayBase: 100,
+      dayCap: 400,
+      eveBase: 150,
+      eveCap: 450
     },
-    weekend: {
+    // Pe–La (perjantai–lauantai): min 4 h
+    friSat: {
       minHours: 4,
-      basePrice: 189,    // Esimerkkihinta 4 h pe–su — muokkaa tarkka hinta
-      extraHourPrice: 40 // Lisätunti pe–su — muokkaa tarkka hinta
+      dayBase: 200,
+      dayCap: 400,
+      eveBase: 300,
+      eveCap: 500
     },
     addons: {
-      jacuzziPrice: 80,        // Poreallas (tarkista täsmällinen SaunaOnline-hinta)
-      towelPrice: 5,           // Pyyhevuokra / kpl (tarkista täsmällinen SaunaOnline-hinta)
-      mediaRoomPrice: 60       // Mediahuone (150" elokuvateatteri / päivä)
+      jacuzziPrice: 150,
+      towelPrice: 4.99
     }
   };
 
-  // Esimerkkivaraukset esikatselukalenteriin (korvataan oikealla Google Calendar / iCal -synkronoinnilla)
-  const DEMO_BOOKED_OFFSETS = [3, 6, 10, 14, 20];
+  // Esimerkkivaraukset esikatselukalenteriin (oikea saatavuus tarkistetaan Room4u:n vahvistuksessa)
+  const DEMO_BOOKED_OFFSETS = [4, 11];
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
   const minBookableDate = new Date(today);
-  minBookableDate.setDate(today.getDate() + 2); // Vähintään 24 h ennakkovaraus -> aikaisintaan ylihuomenna tai huomenna myöhään
+  minBookableDate.setDate(today.getDate() + 2); // Vähintään 24 h ennakkovaraus
 
   const demoBookedSet = new Set(
     DEMO_BOOKED_OFFSETS.map((offset) => {
@@ -53,7 +61,6 @@
   let selectedDate = findFirstAvailableDate(minBookableDate);
   let towelCount = 0;
 
-  // DOM references
   const monthLabelEl = document.getElementById('cal-month-label');
   const prevBtn = document.getElementById('cal-prev');
   const nextBtn = document.getElementById('cal-next');
@@ -65,7 +72,6 @@
   const guestsSelect = document.getElementById('booking-guests');
 
   const jacuzziCheck = document.getElementById('addon-jacuzzi');
-  const mediaCheck = document.getElementById('addon-media');
   const towelMinus = document.getElementById('towel-minus');
   const towelPlus = document.getElementById('towel-plus');
   const towelVal = document.getElementById('towel-val');
@@ -81,6 +87,17 @@
   const confirmBody = document.getElementById('booking-confirm-body');
   const confirmClose = document.getElementById('booking-confirm-close');
 
+  const eurFormatter = new Intl.NumberFormat('fi-FI', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+  function formatEur(val) {
+    const rounded = Math.round(val * 100) / 100;
+    if (Number.isInteger(rounded)) return `${rounded} €`;
+    return `${eurFormatter.format(rounded)} €`;
+  }
+
   function toIsoDate(d) {
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, '0');
@@ -88,9 +105,11 @@
     return `${y}-${m}-${day}`;
   }
 
-  function isWeekendDay(d) {
-    const dow = d.getDay(); // 0=Su, 5=Pe, 6=La
-    return dow === 5 || dow === 6 || dow === 0;
+  // SaunaOnlinessa perjantai (5) ja lauantai (6) ovat viikonloppuhinnoiteltuja (min 4 h),
+  // sunnuntai (0) – torstai (4) ovat arkihinnoiteltuja (min 2 h).
+  function isFriSat(d) {
+    const dow = d.getDay();
+    return dow === 5 || dow === 6;
   }
 
   function findFirstAvailableDate(startDate) {
@@ -111,31 +130,23 @@
     }).format(d);
   }
 
-  function daysUntil(d) {
-    return Math.round((d.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-  }
-
   function renderCalendar() {
     const firstOfMonth = new Date(viewYear, viewMonth, 1);
     const lastOfMonth = new Date(viewYear, viewMonth + 1, 0);
-    const monthName = new Intl.DateTimeFormat('fi-FI', {
+    monthLabelEl.textContent = new Intl.DateTimeFormat('fi-FI', {
       month: 'long',
       year: 'numeric'
     }).format(firstOfMonth);
-    monthLabelEl.textContent = monthName;
 
-    // Prevent navigating before current month
     const isCurrentMonth =
       viewYear === today.getFullYear() && viewMonth === today.getMonth();
     prevBtn.disabled = isCurrentMonth;
 
-    // Limit preview browsing to 6 months ahead
     const maxMonth = new Date(today.getFullYear(), today.getMonth() + 6, 1);
     nextBtn.disabled = firstOfMonth >= maxMonth;
 
     daysGrid.innerHTML = '';
 
-    // Monday-first offset (Mon=0 .. Sun=6)
     const startOffset = (firstOfMonth.getDay() + 6) % 7;
     for (let i = 0; i < startOffset; i++) {
       const spacer = document.createElement('span');
@@ -150,13 +161,13 @@
       const iso = toIsoDate(cellDate);
       const isTooSoon = cellDate < minBookableDate;
       const isBooked = !isTooSoon && demoBookedSet.has(iso);
-      const isWeekend = isWeekendDay(cellDate);
+      const weekendRate = isFriSat(cellDate);
       const isSelected = iso === selectedIso;
 
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'cal-day';
-      if (isWeekend) btn.classList.add('cal-day--weekend');
+      if (weekendRate) btn.classList.add('cal-day--weekend');
       if (isTooSoon) {
         btn.classList.add('cal-day--disabled');
         btn.disabled = true;
@@ -178,7 +189,7 @@
       if (isBooked) {
         tag.textContent = 'Varattu';
       } else if (!isTooSoon) {
-        tag.textContent = isWeekend ? `${SAUNA_CONFIG.weekend.basePrice}€` : `${SAUNA_CONFIG.weekday.basePrice}€`;
+        tag.textContent = weekendRate ? '200€+' : '100€+';
       }
       btn.appendChild(tag);
 
@@ -186,9 +197,9 @@
         ? 'ei varattavissa'
         : isBooked
         ? 'varattu'
-        : isWeekend
-        ? `vapaa, viikonloppu alkaen ${SAUNA_CONFIG.weekend.basePrice} euroa`
-        : `vapaa, arkipäivä alkaen ${SAUNA_CONFIG.weekday.basePrice} euroa`;
+        : weekendRate
+        ? 'vapaa, pe–la alkaen 200 euroa päivä / 300 euroa ilta'
+        : 'vapaa, su–to alkaen 100 euroa päivä / 150 euroa ilta';
       btn.setAttribute('aria-label', `${formatFinnishDate(cellDate)}, ${statusLabel}`);
 
       if (!btn.disabled) {
@@ -205,36 +216,37 @@
   }
 
   function populateTimeOptions() {
-    const weekend = isWeekendDay(selectedDate);
-    const rules = weekend ? SAUNA_CONFIG.weekend : SAUNA_CONFIG.weekday;
-    const prevStart = Number(startSelect.value) || (weekend ? 17 : 18);
+    const weekendRate = isFriSat(selectedDate);
+    const rules = weekendRate ? SAUNA_CONFIG.friSat : SAUNA_CONFIG.sunThu;
+    const prevStart = Number(startSelect.value) || (weekendRate ? 17 : 18);
 
     const maxStart = SAUNA_CONFIG.closeHour - rules.minHours;
     startSelect.innerHTML = '';
     let validStart = prevStart;
     if (validStart < SAUNA_CONFIG.openHour || validStart > maxStart) {
-      validStart = Math.min(weekend ? 17 : 18, maxStart);
+      validStart = Math.min(weekendRate ? 17 : 18, maxStart);
     }
 
     for (let h = SAUNA_CONFIG.openHour; h <= maxStart; h++) {
       const opt = document.createElement('option');
       opt.value = String(h);
-      opt.textContent = `klo ${String(h).padStart(2, '0')}.00`;
+      const periodTag = h < SAUNA_CONFIG.eveningStartHour ? 'päivä' : 'ilta';
+      opt.textContent = `klo ${String(h).padStart(2, '0')}.00 (${periodTag})`;
       if (h === validStart) opt.selected = true;
       startSelect.appendChild(opt);
     }
 
     populateDurationOptions();
 
-    const dayTypeLabel = weekend
-      ? `Viikonloppu (Pe–Su) — minimivaraus ${rules.minHours} h`
-      : `Arkipäivä (Ma–To) — minimivaraus ${rules.minHours} h`;
+    const dayTypeLabel = weekendRate
+      ? 'Pe–La (min. 4 h: päivä 08–16 alk. 200 €, ilta 16–24 alk. 300 €)'
+      : 'Su–To (min. 2 h: päivä 08–16 alk. 100 €, ilta 16–24 alk. 150 €)';
     selectedDayInfo.textContent = `Valittu: ${formatFinnishDate(selectedDate)} · ${dayTypeLabel}`;
   }
 
   function populateDurationOptions() {
-    const weekend = isWeekendDay(selectedDate);
-    const rules = weekend ? SAUNA_CONFIG.weekend : SAUNA_CONFIG.weekday;
+    const weekendRate = isFriSat(selectedDate);
+    const rules = weekendRate ? SAUNA_CONFIG.friSat : SAUNA_CONFIG.sunThu;
     const startH = Number(startSelect.value);
     const maxDur = SAUNA_CONFIG.closeHour - startH;
     const prevDur = Number(durationSelect.value) || rules.minHours;
@@ -251,42 +263,88 @@
     }
   }
 
-  function calculatePricing() {
-    const weekend = isWeekendDay(selectedDate);
-    const rules = weekend ? SAUNA_CONFIG.weekend : SAUNA_CONFIG.weekday;
-    const startH = Number(startSelect.value);
-    const dur = Number(durationSelect.value);
+  function computeVenuePrice(weekendRate, startH, dur) {
+    const endH = startH + dur;
+    const rules = weekendRate ? SAUNA_CONFIG.friSat : SAUNA_CONFIG.sunThu;
     const extraHours = Math.max(0, dur - rules.minHours);
 
-    const lines = [];
-    const baseLabel = weekend
-      ? `Saunaosasto, viikonloppu (${rules.minHours} h)`
-      : `Saunaosasto, arkipäivä (${rules.minHours} h)`;
-    lines.push({ label: baseLabel, amount: rules.basePrice });
+    // Koko päivä 08–24 (16 h)
+    if (startH === SAUNA_CONFIG.openHour && endH === SAUNA_CONFIG.closeHour) {
+      return {
+        label: 'Saunaosasto, koko päivä (08.00–24.00)',
+        base: SAUNA_CONFIG.fullDayCap,
+        extraHours: 0,
+        extraCost: 0,
+        subtotal: SAUNA_CONFIG.fullDayCap
+      };
+    }
 
-    if (extraHours > 0) {
+    // Pelkkä päivävuoro (08–16)
+    if (endH <= SAUNA_CONFIG.eveningStartHour) {
+      const subtotal = Math.min(rules.dayCap, rules.dayBase + extraHours * SAUNA_CONFIG.extraHourPrice);
+      const extraCost = subtotal - rules.dayBase;
+      return {
+        label: `Saunaosasto, päivävuoro (${weekendRate ? 'Pe–La' : 'Su–To'}, min. ${rules.minHours} h)`,
+        base: rules.dayBase,
+        extraHours,
+        extraCost,
+        subtotal
+      };
+    }
+
+    // Pelkkä iltavuoro (16–24)
+    if (startH >= SAUNA_CONFIG.eveningStartHour) {
+      const subtotal = Math.min(rules.eveCap, rules.eveBase + extraHours * SAUNA_CONFIG.extraHourPrice);
+      const extraCost = subtotal - rules.eveBase;
+      return {
+        label: `Saunaosasto, iltavuoro (${weekendRate ? 'Pe–La' : 'Su–To'}, min. ${rules.minHours} h)`,
+        base: rules.eveBase,
+        extraHours,
+        extraCost,
+        subtotal
+      };
+    }
+
+    // Päivä- ja iltavuoron yli ulottuva varaus (ylittää klo 16.00)
+    const raw = rules.eveBase + extraHours * SAUNA_CONFIG.extraHourPrice;
+    const subtotal = Math.min(SAUNA_CONFIG.fullDayCap, raw);
+    const extraCost = subtotal - rules.eveBase;
+    return {
+      label: `Saunaosasto, päivä + ilta (${weekendRate ? 'Pe–La' : 'Su–To'}, ${dur} h)`,
+      base: rules.eveBase,
+      extraHours,
+      extraCost,
+      subtotal
+    };
+  }
+
+  function calculatePricing() {
+    const weekendRate = isFriSat(selectedDate);
+    const startH = Number(startSelect.value);
+    const dur = Number(durationSelect.value);
+    const venue = computeVenuePrice(weekendRate, startH, dur);
+
+    const lines = [{ label: venue.label, amount: venue.base }];
+    if (venue.extraHours > 0 && venue.extraCost > 0) {
       lines.push({
-        label: `Lisätunnit (${extraHours} × ${rules.extraHourPrice} €)`,
-        amount: extraHours * rules.extraHourPrice
+        label: `Lisätunnit (${venue.extraHours} × ${SAUNA_CONFIG.extraHourPrice} €)`,
+        amount: venue.extraCost
       });
     }
 
     if (jacuzziCheck.checked) {
-      lines.push({ label: 'Poreallas (lämmitettynä)', amount: SAUNA_CONFIG.addons.jacuzziPrice });
+      lines.push({ label: 'Poreallas lämmitettynä', amount: SAUNA_CONFIG.addons.jacuzziPrice });
     }
 
     if (towelCount > 0) {
+      const towelTotal = Math.round(towelCount * SAUNA_CONFIG.addons.towelPrice * 100) / 100;
       lines.push({
-        label: `Pyyhevuokra (${towelCount} × ${SAUNA_CONFIG.addons.towelPrice} €)`,
-        amount: towelCount * SAUNA_CONFIG.addons.towelPrice
+        label: `Pyyhevuokra (${towelCount} × 4,99 €)`,
+        amount: towelTotal
       });
     }
 
-    if (mediaCheck.checked) {
-      lines.push({ label: 'Mediahuone (150″ elokuvateatteri)', amount: SAUNA_CONFIG.addons.mediaRoomPrice });
-    }
-
-    const total = lines.reduce((sum, item) => sum + item.amount, 0);
+    const total = Math.round(lines.reduce((sum, item) => sum + item.amount, 0) * 100) / 100;
     return { startH, endH: startH + dur, dur, lines, total };
   }
 
@@ -303,15 +361,14 @@
       const nameSpan = document.createElement('span');
       nameSpan.textContent = line.label;
       const valSpan = document.createElement('strong');
-      valSpan.textContent = `${line.amount} €`;
+      valSpan.textContent = formatEur(line.amount);
       li.append(nameSpan, valSpan);
       summaryLinesEl.appendChild(li);
     }
 
-    summaryTotalEl.textContent = `${calc.total} €`;
+    summaryTotalEl.textContent = formatEur(calc.total);
   }
 
-  // Event listeners
   prevBtn.addEventListener('click', () => {
     viewMonth -= 1;
     if (viewMonth < 0) {
@@ -338,7 +395,6 @@
   durationSelect.addEventListener('change', updateSummary);
   guestsSelect.addEventListener('change', updateSummary);
   jacuzziCheck.addEventListener('change', updateSummary);
-  mediaCheck.addEventListener('change', updateSummary);
 
   towelMinus.addEventListener('click', () => {
     if (towelCount > 0) {
@@ -360,7 +416,6 @@
     }
   });
 
-  // Form submission (preview confirmation dialog)
   bookingForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!bookingForm.reportValidity()) {
@@ -376,7 +431,7 @@
     const billing = String(data.get('laskutustiedot') || '').trim();
     const refCode = 'AL-' + Math.floor(100000 + Math.random() * 900000);
 
-    const linesText = calc.lines.map((l) => `${l.label}: ${l.amount} €`).join('\n');
+    const linesText = calc.lines.map((l) => `${l.label}: ${formatEur(l.amount)}`).join('\n');
     const billingLine = billing ? `\nLaskutustiedot: ${billing}` : '\nLaskutus: sähköpostilasku';
 
     confirmBody.innerHTML = '';
@@ -387,12 +442,12 @@
 
     const pre = document.createElement('pre');
     pre.style.cssText = 'background: var(--bg-stone); padding: 0.9rem 1rem; border-radius: 8px; font-family: inherit; white-space: pre-wrap; margin: 1rem 0;';
-    pre.textContent = `${linesText}\n---\nYhteensä: ${calc.total} € (sis. ALV)${billingLine}`;
+    pre.textContent = `${linesText}\n---\nYhteensä: ${formatEur(calc.total)} (sis. ALV)${billingLine}`;
 
     const p3 = document.createElement('p');
     p3.className = 'text-muted';
     p3.textContent =
-      `Tuotantoversiossa tämä pyyntö lähtee sähköpostilla suoraan Room4u Oy:lle, joka tarkistaa saatavuuden, sulkee ajan SaunaOnlinesta ja lähettää laskun osoitteeseen ${email}. (Esikatselutilassa sähköpostia ei vielä lähetetä.)`;
+      `Tuotantoversiossa tämä varauspyyntö lähtee sähköpostilla suoraan Room4u Oy:lle, joka tarkistaa saatavuuden, sulkee ajan SaunaOnlinesta ja lähettää laskun osoitteeseen ${email}. (Esikatselutilassa sähköpostia ei vielä lähetetä.)`;
 
     confirmBody.append(p1, p2, pre, p3);
     confirmDialog.showModal();
@@ -403,7 +458,6 @@
     if (event.target === confirmDialog) confirmDialog.close();
   });
 
-  // Initial render
   towelMinus.disabled = true;
   renderCalendar();
   populateTimeOptions();
