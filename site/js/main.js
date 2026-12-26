@@ -16,28 +16,60 @@
     const scroller = drawer.querySelector('.Drawer-scroller');
     const sheet = drawer.querySelector('.Drawer-sheet');
     const closeBtn = document.getElementById('drawer-close');
+    const hasScrollTimeline = CSS.supports('animation-timeline: scroll()');
+    let drawerState = 'closed'; // 'closed' | 'opening' | 'open' | 'closing'
+    let closeSafetyTimer = null;
 
     async function openDrawer() {
+      if (drawer.open) return;
+      clearTimeout(closeSafetyTimer);
+      drawerState = 'opening';
       drawer.showModal();
+
       if (!CSS.supports('scroll-initial-target', 'nearest')) {
         scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' });
         await new Promise((r) =>
           requestAnimationFrame(() => requestAnimationFrame(r))
         );
       }
+
+      if (!hasScrollTimeline) {
+        drawer.style.setProperty('--drawer-backdrop', '1');
+      }
       scroller.scrollTo({ left: 0, behavior: 'auto' });
+
+      // Ensure state transitions to open even under reduced motion or subpixel DPR
+      setTimeout(() => {
+        if (drawerState === 'opening' && drawer.open) {
+          onDrawerOpened();
+        }
+      }, 320);
     }
 
     function closeDrawer() {
+      if (!drawer.open) return;
+      drawerState = 'closing';
       scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+      clearTimeout(closeSafetyTimer);
+      closeSafetyTimer = setTimeout(() => {
+        if (drawerState === 'closing' && drawer.open) {
+          onDrawerClosed();
+        }
+      }, 420);
     }
 
     function onDrawerOpened() {
+      drawerState = 'open';
       openBtn.setAttribute('aria-expanded', 'true');
     }
 
     function onDrawerClosed() {
+      clearTimeout(closeSafetyTimer);
+      drawerState = 'closed';
       if (drawer.open) drawer.close();
+      if (!hasScrollTimeline) {
+        drawer.style.setProperty('--drawer-backdrop', '0');
+      }
       openBtn.setAttribute('aria-expanded', 'false');
     }
 
@@ -45,15 +77,21 @@
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries.at(-1);
-        if (!entry) return;
-        if (entry.intersectionRatio < visibleThreshold) onDrawerClosed();
-        if (entry.intersectionRatio === 1) onDrawerOpened();
+        if (!entry || !drawer.open) return;
+        if (entry.intersectionRatio >= 0.95 && drawerState === 'opening') {
+          onDrawerOpened();
+        } else if (
+          entry.intersectionRatio < visibleThreshold &&
+          (drawerState === 'open' || drawerState === 'closing')
+        ) {
+          onDrawerClosed();
+        }
       },
-      { root: drawer, threshold: [visibleThreshold, 1] }
+      { root: drawer, threshold: [visibleThreshold, 0.95, 1] }
     );
     observer.observe(sheet);
 
-    if (!CSS.supports('animation-timeline: scroll()')) {
+    if (!hasScrollTimeline) {
       scroller.addEventListener(
         'scroll',
         () => {
@@ -76,6 +114,8 @@
       if (event.cancelable) {
         event.preventDefault();
         closeDrawer();
+      } else {
+        onDrawerClosed();
       }
     });
 

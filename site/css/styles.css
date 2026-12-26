@@ -91,6 +91,7 @@ body {
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -311,35 +312,37 @@ p {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   text-decoration: none;
   color: var(--ink-primary);
-  flex-shrink: 0;
+  min-width: 0;
 }
 
 .brand__logo {
-  height: 44px;
+  height: 42px;
   width: auto;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .brand__meta {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  min-width: 0;
 }
 
 .brand__name {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 3.6vw, 1.2rem);
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--ink-primary);
 }
 
 .brand__sub {
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
@@ -845,7 +848,7 @@ p {
 /* Cards Grid */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 1.5rem;
 }
 
@@ -854,7 +857,7 @@ p {
 }
 
 .cards-grid--4 {
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
 }
 
 .card {
@@ -921,21 +924,22 @@ p {
   margin: 1.25rem 0 1.75rem;
   padding: 0;
   display: grid;
-  gap: 0.65rem;
+  gap: 0.75rem;
 }
 
 .feature-list li {
-  display: grid;
-  grid-template-columns: 1.25rem 1fr;
-  gap: 0.6rem;
-  align-items: start;
+  position: relative;
+  padding-inline-start: 1.4rem;
+  line-height: 1.6;
 }
 
 .feature-list li::before {
   content: "";
-  width: 0.55rem;
-  height: 0.55rem;
-  margin-top: 0.5rem;
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.56em;
+  width: 0.52rem;
+  height: 0.52rem;
   border-radius: 50%;
   background: var(--sun-500);
 }
@@ -947,7 +951,7 @@ p {
 /* Info KPI grid inside services (Gym / Sauna) */
 .fact-pills {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
   gap: 0.85rem;
   margin-block: 1.5rem;
 }
@@ -1185,7 +1189,7 @@ p {
    ========================================================================== */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 1.15rem;
 }
 
