@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=3">
-  <script src="./js/main.js?v=3" defer></script>
-  <script src="./js/sauna-booking.js?v=3" defer></script>
+  <link rel="stylesheet" href="./css/styles.css?v=4">
+  <script src="./js/main.js?v=4" defer></script>
+  <script src="./js/sauna-booking.js?v=4" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Siirry pääsisältöön</a>
@@ -135,11 +135,11 @@
     <section class="section section--stone" id="varaa-sauna">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Suora varauskalenteri · Room4u Oy</span>
-          <h2>Tarkista vapaa aika ja varaa suoraan</h2>
+          <span class="eyebrow">Suoravaraus · Room4u Oy</span>
+          <h2>Valitse aika ja lähetä varauspyyntö</h2>
           <p class="lead">
-            Valitse päivä, kellonaika ja haluamasi lisäpalvelut — näet kokonaishinnan heti.
-            *(Esikatselussa näytetään esimerkkihintoja ja demovaraustilaa; lopullisessa versiossa kalenteri synkronoidaan SaunaOnlinen / Google-kalenterin kanssa.)*
+            Valitse päivä, kellonaika ja haluamasi lisäpalvelut — näet hinta-arvion heti.
+            Tarkistamme saatavuuden, vahvistamme varauksesi ja lähetämme laskun sähköpostitse.
           </p>
         </div>
 
@@ -246,17 +246,6 @@
 
                 <div class="addon-item">
                   <div class="addon-item__info">
-                    <span class="addon-item__title">Muutos- ja peruutusturva</span>
-                    <span id="addon-flex-note" class="addon-item__desc">Saatavilla kun varaukseen on vähintään 21 vrk.</span>
-                  </div>
-                  <label class="addon-toggle">
-                    <input type="checkbox" id="addon-flex" name="peruutusturva" value="Kyllä">
-                    <span class="addon-item__price">+ 25 €</span>
-                  </label>
-                </div>
-
-                <div class="addon-item">
-                  <div class="addon-item__info">
                     <span class="addon-item__title">Yhdistä 150″ Mediahuone (elokuvateatteri)</span>
                     <span class="addon-item__desc">4K-videotykki, 5.1-äänentoisto ja säkkituolit samassa kellarikerroksessa.</span>
                   </div>
@@ -272,7 +261,7 @@
             <div class="booking-step">
               <div class="booking-step__head">
                 <span class="booking-step__num">4</span>
-                <h3>Varaajan tiedot &amp; vahvistus</h3>
+                <h3>Varaajan &amp; laskutuksen tiedot</h3>
               </div>
 
               <form id="sauna-direct-form" action="#varaa-sauna" method="POST" aria-label="Saunaosaston suoravaraus" data-validate-aria novalidate>
@@ -286,7 +275,7 @@
                   <div class="booking-row">
                     <div class="field">
                       <label for="sauna-email">Sähköpostiosoite <span aria-hidden="true">*</span></label>
-                      <span id="sauna-email-hint" class="field__hint">Vahvistus ja saapumisohjeet lähetetään tänne</span>
+                      <span id="sauna-email-hint" class="field__hint">Vahvistus, saapumisohjeet ja lasku lähetetään tänne</span>
                       <input type="email" id="sauna-email" name="sahkoposti" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="sauna-email-hint" data-error="sauna-email-err">
                       <div id="sauna-email-err" class="error-msg">Virhe: Anna voimassa oleva sähköpostiosoite.</div>
                     </div>
@@ -299,17 +288,11 @@
                     </div>
                   </div>
 
-                  <fieldset class="radio-group">
-                    <legend>Toivottu maksutapa</legend>
-                    <div class="radio-option">
-                      <input type="radio" id="pay-online" name="maksutapa" value="Verkkomaksu (kortti / MobilePay / verkkopankki)" checked>
-                      <label for="pay-online">Verkkomaksu (kortti, MobilePay tai verkkopankki)</label>
-                    </div>
-                    <div class="radio-option">
-                      <input type="radio" id="pay-invoice" name="maksutapa" value="Lasku / MobilePay (Room4u Oy)">
-                      <label for="pay-invoice">Lasku (yrityksille) tai MobilePay-maksupyyntö (Room4u Oy)</label>
-                    </div>
-                  </fieldset>
+                  <div class="field">
+                    <label for="sauna-billing">Laskutustiedot (yrityksille tai eri laskutusosoite — valinnainen)</label>
+                    <span id="sauna-billing-hint" class="field__hint">Esim. Y-tunnus, verkkolaskuosoite tai postiosoite. Yksityishenkilöille lasku lähetetään sähköpostiin.</span>
+                    <input type="text" id="sauna-billing" name="laskutustiedot" aria-describedby="sauna-billing-hint" enterkeyhint="next">
+                  </div>
 
                   <div class="field">
                     <label for="sauna-notes">Lisätiedot / tilaisuuden luonne (valinnainen)</label>
@@ -319,12 +302,12 @@
                   <div class="radio-option">
                     <input type="checkbox" id="sauna-terms" name="ehdot" required>
                     <label for="sauna-terms">
-                      Hyväksyn varaus- ja siisteysehdot: tilat siistitään samaan kuntoon käytön jälkeen, ja perusvaraus on sitova ilman peruutusturvaa. <span aria-hidden="true">*</span>
+                      Hyväksyn varaus- ja siisteysehdot: tilat siistitään samaan kuntoon käytön jälkeen, ja varaus vahvistetaan Room4u Oy:n kuittauksella ja laskulla. <span aria-hidden="true">*</span>
                     </label>
                   </div>
 
                   <div>
-                    <button type="submit" class="btn btn--gold">Vahvista suoravaraus (esikatselu)</button>
+                    <button type="submit" class="btn btn--gold">Lähetä varauspyyntö</button>
                   </div>
                 </div>
               </form>
@@ -344,17 +327,17 @@
               <ul id="summary-lines" class="summary-lines"></ul>
 
               <div class="summary-total">
-                <span class="summary-total__label">Arvio yhteensä (sis. ALV)</span>
+                <span class="summary-total__label">Yhteensä (sis. ALV)</span>
                 <span id="summary-total" class="summary-total__val">—</span>
               </div>
 
               <div class="direct-perk">
-                <strong>Suoravarauksen etu:</strong> Varaamalla suoraan Aurinkolinnan omalta sivulta asioit suoraan
-                tilan ylläpitäjän (Room4u Oy) kanssa ilman ulkopuolisen varausalustan välityspalkkioita.
+                <strong>Näin suoravaraus toimii:</strong> Lähetä varauspyyntö suoraan Room4u Oy:lle. Tarkistamme
+                saatavuuden, vahvistamme varauksesi sähköpostitse ja lähetämme laskun — ilman välityspalkkioita.
               </div>
 
               <p class="summary-alt-link">
-                Vaihtoehtoinen varauskanava: kohde on varattavissa myös
+                Vaihtoehtoinen varauskanava: voit tarkistaa vapaat ajat tai varata myös
                 <a href="https://www.saunaonline.fi/saunatilat/saunatilat-nastola-aurinkolinna" target="_blank" rel="noopener">SaunaOnline.fi-palvelussa</a>.
               </p>
             </div>
@@ -474,9 +457,9 @@
             </div>
           </details>
           <details>
-            <summary>Miten peruutus- ja muutosehdot toimivat?</summary>
+            <summary>Miten varaus vahvistetaan ja maksetaan?</summary>
             <div class="accordion__panel">
-              <p>Perusvaraus on sitova, mikä mahdollistaa edullisemman hinnan. Jos varaat yli 3 viikkoa etukäteen ja haluat joustavuutta, voit valita varauskalenterista lisäpalveluna muutos- ja peruutusturvan.</p>
+              <p>Kun lähetät varauspyynnön tältä sivulta, Room4u Oy tarkistaa saatavuuden (sekä sulkee ajan muista varauskanavista), vahvistaa varauksesi sähköpostitse ja lähettää laskun antamaasi sähköposti- tai laskutusosoitteeseen.</p>
             </div>
           </details>
           <details>

@@ -25,10 +25,8 @@
       extraHourPrice: 40 // Lisätunti pe–su — muokkaa tarkka hinta
     },
     addons: {
-      jacuzziPrice: 80,        // Poreallas (esimerkkihinta)
-      towelPrice: 5,           // Pyyhevuokra / kpl (esimerkkihinta)
-      flexCancelPrice: 25,     // Muutos- ja peruutusturva (yli 21 pv ennen)
-      flexCancelMinDays: 21,
+      jacuzziPrice: 80,        // Poreallas (tarkista täsmällinen SaunaOnline-hinta)
+      towelPrice: 5,           // Pyyhevuokra / kpl (tarkista täsmällinen SaunaOnline-hinta)
       mediaRoomPrice: 60       // Mediahuone (150" elokuvateatteri / päivä)
     }
   };
@@ -68,8 +66,6 @@
 
   const jacuzziCheck = document.getElementById('addon-jacuzzi');
   const mediaCheck = document.getElementById('addon-media');
-  const flexCheck = document.getElementById('addon-flex');
-  const flexNote = document.getElementById('addon-flex-note');
   const towelMinus = document.getElementById('towel-minus');
   const towelPlus = document.getElementById('towel-plus');
   const towelVal = document.getElementById('towel-val');
@@ -234,17 +230,6 @@
       ? `Viikonloppu (Pe–Su) — minimivaraus ${rules.minHours} h`
       : `Arkipäivä (Ma–To) — minimivaraus ${rules.minHours} h`;
     selectedDayInfo.textContent = `Valittu: ${formatFinnishDate(selectedDate)} · ${dayTypeLabel}`;
-
-    // Flex cancellation is available only when >= 21 days in advance (matches SaunaOnline rule)
-    const leadDays = daysUntil(selectedDate);
-    const flexAllowed = leadDays >= SAUNA_CONFIG.addons.flexCancelMinDays;
-    flexCheck.disabled = !flexAllowed;
-    if (!flexAllowed) {
-      flexCheck.checked = false;
-      flexNote.textContent = `Saatavilla kun varaukseen on vähintään ${SAUNA_CONFIG.addons.flexCancelMinDays} vrk (nyt ${leadDays} vrk).`;
-    } else {
-      flexNote.textContent = 'Mahdollistaa varauksen maksuttoman siirron tai peruutuksen ehtojen mukaisesti.';
-    }
   }
 
   function populateDurationOptions() {
@@ -295,10 +280,6 @@
         label: `Pyyhevuokra (${towelCount} × ${SAUNA_CONFIG.addons.towelPrice} €)`,
         amount: towelCount * SAUNA_CONFIG.addons.towelPrice
       });
-    }
-
-    if (flexCheck.checked && !flexCheck.disabled) {
-      lines.push({ label: 'Muutos- ja peruutusturva', amount: SAUNA_CONFIG.addons.flexCancelPrice });
     }
 
     if (mediaCheck.checked) {
@@ -358,7 +339,6 @@
   guestsSelect.addEventListener('change', updateSummary);
   jacuzziCheck.addEventListener('change', updateSummary);
   mediaCheck.addEventListener('change', updateSummary);
-  flexCheck.addEventListener('change', updateSummary);
 
   towelMinus.addEventListener('click', () => {
     if (towelCount > 0) {
@@ -393,26 +373,26 @@
     const data = new FormData(bookingForm);
     const name = String(data.get('nimi') || '').trim();
     const email = String(data.get('sahkoposti') || '').trim();
-    const payment = String(data.get('maksutapa') || '');
+    const billing = String(data.get('laskutustiedot') || '').trim();
     const refCode = 'AL-' + Math.floor(100000 + Math.random() * 900000);
 
     const linesText = calc.lines.map((l) => `${l.label}: ${l.amount} €`).join('\n');
+    const billingLine = billing ? `\nLaskutustiedot: ${billing}` : '\nLaskutus: sähköpostilasku';
 
     confirmBody.innerHTML = '';
     const p1 = document.createElement('p');
-    p1.innerHTML = `<strong>Esikatselun varausvahvistus (${refCode})</strong>`;
+    p1.innerHTML = `<strong>Varauspyynnön esikatselu (${refCode})</strong>`;
     const p2 = document.createElement('p');
     p2.textContent = `Kiitos, ${name}! Valittu aika: ${summaryDateEl.textContent} ${summaryTimeEl.textContent} (${guestsSelect.value} hlö).`;
 
     const pre = document.createElement('pre');
     pre.style.cssText = 'background: var(--bg-stone); padding: 0.9rem 1rem; border-radius: 8px; font-family: inherit; white-space: pre-wrap; margin: 1rem 0;';
-    pre.textContent = `${linesText}\n---\nYhteensä: ${calc.total} € (sis. ALV)\nMaksutapa: ${payment}`;
+    pre.textContent = `${linesText}\n---\nYhteensä: ${calc.total} € (sis. ALV)${billingLine}`;
 
     const p3 = document.createElement('p');
     p3.className = 'text-muted';
     p3.textContent =
-      `Tämä on esikatseluversio — varausta ei ole vielä tallennettu kalenteriin eikä sähköpostia (${email}) ole lähetetty. ` +
-      'Tuotantoversiossa tähän kytketään Google-kalenterin / SaunaOnlinen synkronointi sekä valitsemasi maksutapa (Stripe / Paytrail / lasku).';
+      `Tuotantoversiossa tämä pyyntö lähtee sähköpostilla suoraan Room4u Oy:lle, joka tarkistaa saatavuuden, sulkee ajan SaunaOnlinesta ja lähettää laskun osoitteeseen ${email}. (Esikatselutilassa sähköpostia ei vielä lähetetä.)`;
 
     confirmBody.append(p1, p2, pre, p3);
     confirmDialog.showModal();
