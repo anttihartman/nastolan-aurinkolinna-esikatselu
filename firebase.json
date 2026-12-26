@@ -1,0 +1,42 @@
+{
+  "hosting": {
+    "public": "site",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "redirects": [
+      { "source": "/asunnot", "destination": "/", "type": 301 },
+      { "source": "/asunnot/", "destination": "/", "type": 301 },
+      { "source": "/asunnot-kaikki", "destination": "/", "type": 301 },
+      { "source": "/asunnot-kaikki/", "destination": "/", "type": 301 },
+      { "source": "/palvelut", "destination": "/#palvelut", "type": 301 },
+      { "source": "/palvelut/", "destination": "/#palvelut", "type": 301 },
+      { "source": "/asuinalue", "destination": "/historia#asuinalue", "type": 301 },
+      { "source": "/asuinalue/", "destination": "/historia#asuinalue", "type": 301 },
+      { "source": "/yhteystiedot", "destination": "/#yhteystiedot", "type": 301 },
+      { "source": "/yhteystiedot/", "destination": "/#yhteystiedot", "type": 301 },
+      { "source": "/ajanvaraus", "destination": "/#palvelut", "type": 301 },
+      { "source": "/ajanvaraus/", "destination": "/#palvelut", "type": 301 },
+      { "source": "/juhlavuosi", "destination": "/historia", "type": 301 },
+      { "source": "/satavuotta", "destination": "/historia", "type": 301 }
+    ],
+    "headers": [
+      {
+        "source": "/images/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=2592000" }
+        ]
+      },
+      {
+        "source": "**/*.@(css|js)",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=86400" }
+        ]
+      }
+    ]
+  }
+}

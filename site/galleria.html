@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kuvagalleria | Nastolan Aurinkolinna</title>
+  <meta name="description" content="Valokuvia Nastolan Aurinkolinnan arkkitehtuurista, pihapiiristä, yhteistiloista, LinnaGymistä ja historiasta.">
+  <link rel="icon" type="image/png" href="./images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Siirry pääsisältöön</a>
+
+  <div class="preview-ribbon" role="note">
+    <strong>Esikatseluversio:</strong> Uudistettu <code>nastolanaurinkolinna.fi/galleria</code> — klikkaa kuvaa avataksesi sen suurempana.
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="./index.html" class="brand">
+        <img src="./images/logo-vaalea.png" alt="Nastolan Aurinkolinna" class="brand__logo" width="74" height="44">
+        <span class="brand__meta">
+          <span class="brand__name">Nastolan Aurinkolinna</span>
+          <span class="brand__sub">As. Oy Nastolan Aurinkola · 1924</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Päävalikko">
+        <ul>
+          <li><a href="./index.html">Etusivu</a></li>
+          <li><a href="./linnagym.html">LinnaGym</a></li>
+          <li><a href="./sauna.html">Saunaosasto</a></li>
+          <li><a href="./historia.html">Historia &amp; Taloyhtiö</a></li>
+          <li><a href="./galleria.html" aria-current="page">Galleria</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="./index.html#yhteystiedot" class="btn btn--primary btn--sm header-cta">Ota yhteyttä</a>
+        <button id="drawer-open" type="button" class="menu-trigger" aria-expanded="false" aria-controls="nav-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          Valikko
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="Drawer" id="nav-drawer" aria-label="Sivuston valikko">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Mobiilivalikko">
+        <div class="Drawer-head">
+          <span class="Drawer-title">Nastolan Aurinkolinna</span>
+          <button id="drawer-close" type="button" class="Drawer-close" aria-label="Sulje valikko" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <ul class="Drawer-nav">
+          <li><a href="./index.html">Etusivu</a></li>
+          <li><a href="./linnagym.html">LinnaGym (Room4u)</a></li>
+          <li><a href="./sauna.html">Saunaosasto (Room4u)</a></li>
+          <li><a href="./historia.html">Historia &amp; Taloyhtiö</a></li>
+          <li><a href="./galleria.html" aria-current="page">Galleria</a></li>
+          <li><a href="./index.html#yhteystiedot">Yhteystiedot</a></li>
+        </ul>
+        <div class="Drawer-foot">
+          <p>Aurinkolantie 5, 15560 Nastola</p>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Kuvagalleria</span>
+          <h1 id="page-heading" tabindex="-1">Aurinkolinna kuvina</h1>
+          <p class="lead">
+            Arkkitehtuuria, pihapiiriä, yhteisöllisiä tiloja ja elämää Salpausselän harjulla.
+            Klikkaa mitä tahansa kuvaa avataksesi sen suuremmassa näkymässä.
+          </p>
+        </div>
+
+        <h2>Arkkitehtuuri &amp; pihapiiri</h2>
+        <div class="gallery-grid mt-2">
+          <figure class="gallery-card">
+            <button type="button" class="gallery-card__btn" data-lightbox-src="./images/ulkokuva.jpg" data-lightbox-alt="Nastolan Aurinkolinnan julkisivu ja piha kesällä" data-lightbox-caption="Aurinkolinnan eteläjulkisivu mäntypuiden kehystämänä">
+              <img src="./images/ulkokuva.jpg" alt="Nastolan Aurinkolinnan julkisivu ja piha kesällä" fetchpriority="high" width="1200" height="801">
+            </button>
+            <figcaption>Aurinkolinnan eteläjulkisivu kesällä</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button type="button" class="gallery-card__btn" data-lightbox-src="./images/ilmakuva-kesa.jpg" data-lightbox-alt="Ilmakuva Aurinkolinnasta kesällä" data-lightbox-caption="Ilmakuva linnan symmetrisestä arkkitehtuurista ja pihapiiristä">
+              <img src="./images/ilmakuva-kesa.jpg" alt="Ilmakuva Aurinkolinnasta kesällä" loading="lazy" width="1200" height="674">
+            </button>
+            <figcaption>Ilmakuva kesäisestä pihapiiristä</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button type="button" class="gallery-card__btn" data-lightbox-src="./images/ilmakuva-talvi.jpg" data-lightbox-alt="Ilmakuva Aurinkolinnasta talvella" data-lightbox-caption="Talvinen ilmakuva Salpausselän harjulta">
+              <img src="./images/ilmakuva-talvi.jpg" alt="Ilmakuva Aurinkolinnasta talvella" loading="lazy" width="1200" height="675">
+            </button>
+            <figcaption>Ilmakuva talvella</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button type="button" class="gallery-card__btn" data-lightbox-src="./images/torni.jpg" data-lightbox-alt="Aurinkolinnan keskustorni" data-lightbox-caption="Keskustorni, vihreä katto ja kaari-ikkunoiden yksityiskohdat">
+              <img src="./images/torni.jpg" alt="Aurinkolinnan keskustorni" loading="lazy" width="1200" height="801">
+            </button>
+            <figcaption>Aurinkolinnan torni</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button type="button" class="gallery-card__btn" data-lightbox-src="./images/galleria-2.jpg" data-lightbox-alt="Aurinkolinnan balustradikaiteet ja lasitetut kuistit" data-lightbox-caption="Alkuperäiseen ilmeeseen palautetut balustradikaiteet ja lasikuistit">
+              <img src="./images/galleria-2.jpg" alt="Aurinkolinnan balustradikaiteet ja lasitetut kuistit" loading="lazy" width="1200" height="801">
+            </button>
+            <figcaption>Balustradikaiteet ja eteläparvekkeet</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button type="button" class="gallery-card__btn" data-lightbox-src="./images/pergola.jpg" data-lightbox-alt="Grillauspaikka ja pergola-alue" data-lightbox-caption="Valkoinen pergola ja kesäinen grillauspaikka pihanurmella">
+              <img src="./images/pergola.jpg" alt="Grillauspaikka ja pergola-alue" loading="lazy" width="1200" height="801">
+            </button>
+            <figcaption>Grillauspaikka ja pergola-alue</figcaption>
+          </figure>
+        </div>
+
+        <h2 class="mt-3">Tilat, palvelut &amp; yhteisöllisyys</h2>
+        <div class="gallery-grid mt-2">
+          <figure class="gallery-card">
+            <button type="button" class="gallery-card__btn" data-lightbox-src="./images/kuntosali.jpg" data-lightbox-alt="LinnaGym-kuntosali kellarikerroksessa" data-lightbox-caption="LinnaGym — Room4u Oy:n ylläpitämä kuntosali kellarikerroksessa">
+              <img src="./images/kuntosali.jpg" alt="LinnaGym-kuntosali kellarikerroksessa" loading="lazy" width="1200" height="800">
+            </button>
+            <figcaption>LinnaGym (Room4u Oy)</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button type="button" class="gallery-card__btn" data-lightbox-src="./images/mediahuone.jpg" data-lightbox-alt="Mediahuone 150-tuumaisella valkokankaalla" data-lightbox-caption="Kellarikerroksen mediahuone ja elokuvateatteri">
+              <img src="./images/mediahuone.jpg" alt="Mediahuone 150-tuumaisella valkokankaalla" loading="lazy" width="1200" height="800">
+            </button>
+            <figcaption>Mediahuone ja elokuvateatteri</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button type="button" class="gallery-card__btn" data-lightbox-src="./images/porraskaytava.jpg" data-lightbox-alt="Aurinkolinnan porraskäytävä ja historialliset valokuvat" data-lightbox-caption="Porraskäytävä ja linnan historiasta kertova valokuvanäyttely">
+              <img src="./images/porraskaytava.jpg" alt="Aurinkolinnan porraskäytävä ja historialliset valokuvat" loading="lazy" width="1200" height="799">
+            </button>
+            <figcaption>Porraskäytävä ja historianäyttely</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button type="button" class="gallery-card__btn" data-lightbox-src="./images/kirjanlainaus.jpg" data-lightbox-alt="A-rapun kirjanlainauspiste" data-lightbox-caption="A-rapun 2. kerroksen kirjanlainauspiste asukkaille">
+              <img src="./images/kirjanlainaus.jpg" alt="A-rapun kirjanlainauspiste" loading="lazy" width="1200" height="801">
+            </button>
+            <figcaption>Kirjanlainauspiste</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button type="button" class="gallery-card__btn" data-lightbox-src="./images/leikkipaikka.jpg" data-lightbox-alt="Lasten leikkipaikka ja leikkimökki" data-lightbox-caption="Linnan itäpäädyn leikkipaikka ja Aurinkolinnan väreihin maalattu leikkimökki">
+              <img src="./images/leikkipaikka.jpg" alt="Lasten leikkipaikka ja leikkimökki" loading="lazy" width="1200" height="801">
+            </button>
+            <figcaption>Lasten leikkipaikka</figcaption>
+          </figure>
+
+          <figure class="gallery-card">
+            <button type="button" class="gallery-card__btn" data-lightbox-src="./images/talvigrillausta.jpg" data-lightbox-alt="Asukkaiden yhteistä talvigrillausta pihalla" data-lightbox-caption="Aurinkolinnalaisten yhteistä talvigrillausta pihapiirissä">
+              <img src="./images/talvigrillausta.jpg" alt="Asukkaiden yhteistä talvigrillausta pihalla" loading="lazy" width="1929" height="900">
+            </button>
+            <figcaption>Yhteisöllistä talvigrillausta</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="gallery-lightbox" class="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox__bar">
+      <p id="lightbox-caption" class="lightbox__caption"></p>
+      <button id="lightbox-close" type="button" class="Drawer-close" aria-label="Sulje kuva">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <figure class="lightbox__figure">
+      <img id="lightbox-img" src="" alt="">
+    </figure>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="./images/logo-tumma.png" alt="Nastolan Aurinkolinna" class="footer-logo" width="108" height="61" loading="lazy">
+          <p class="text-muted">Asunto Oy Nastolan Aurinkola — Nastolan Aurinkolinna.</p>
+        </div>
+        <div>
+          <h2>Sivusto</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">Etusivu</a></li>
+            <li><a href="./linnagym.html">LinnaGym</a></li>
+            <li><a href="./sauna.html">Saunaosasto</a></li>
+            <li><a href="./historia.html">Historia &amp; Taloyhtiö</a></li>
+            <li><a href="./galleria.html">Kuvagalleria</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Yhteystiedot</h2>
+          <ul class="footer-links">
+            <li>Aurinkolantie 5, 15560 Nastola</li>
+            <li><a href="mailto:info@nastolanaurinkolinna.fi">info@nastolanaurinkolinna.fi</a></li>
+            <li><a href="tel:+358505340568">+358 (0)50 534 0568</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; Asunto Oy Nastolan Aurinkola</span>
+        <span>Aurinkolantie 5, 15560 Nastola</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

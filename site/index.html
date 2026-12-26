@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nastolan Aurinkolinna | Historiallinen jugendlinna ja palvelut Nastolassa</title>
+  <meta name="description" content="Asunto Oy Nastolan Aurinkola – vuonna 1924 valmistunut palkittu jugendlinna Salpausselän harjulla. Tutustu taloyhtiöön, historiaan sekä Room4u Oy:n LinnaGymiin ja vuokrattavaan saunaosastoon.">
+  <link rel="icon" type="image/png" href="./images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Siirry pääsisältöön</a>
+
+  <div class="preview-ribbon" role="note">
+    <strong>Esikatseluversio:</strong> Uudistettu <code>nastolanaurinkolinna.fi</code> — paikallinen luonnos tarkastelua varten (ei vielä julkaistu).
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="./index.html" class="brand">
+        <img src="./images/logo-vaalea.png" alt="Nastolan Aurinkolinna" class="brand__logo" width="74" height="44">
+        <span class="brand__meta">
+          <span class="brand__name">Nastolan Aurinkolinna</span>
+          <span class="brand__sub">As. Oy Nastolan Aurinkola · 1924</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Päävalikko">
+        <ul>
+          <li><a href="./index.html" aria-current="page">Etusivu</a></li>
+          <li><a href="./linnagym.html">LinnaGym</a></li>
+          <li><a href="./sauna.html">Saunaosasto</a></li>
+          <li><a href="./historia.html">Historia &amp; Taloyhtiö</a></li>
+          <li><a href="./galleria.html">Galleria</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#yhteystiedot" class="btn btn--primary btn--sm header-cta">Ota yhteyttä</a>
+        <button id="drawer-open" type="button" class="menu-trigger" aria-expanded="false" aria-controls="nav-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          Valikko
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="Drawer" id="nav-drawer" aria-label="Sivuston valikko">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Mobiilivalikko">
+        <div class="Drawer-head">
+          <span class="Drawer-title">Nastolan Aurinkolinna</span>
+          <button id="drawer-close" type="button" class="Drawer-close" aria-label="Sulje valikko" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <ul class="Drawer-nav">
+          <li><a href="./index.html" aria-current="page">Etusivu</a></li>
+          <li><a href="./linnagym.html">LinnaGym (Room4u)</a></li>
+          <li><a href="./sauna.html">Saunaosasto (Room4u)</a></li>
+          <li><a href="./historia.html">Historia &amp; Taloyhtiö</a></li>
+          <li><a href="./galleria.html">Galleria</a></li>
+          <li><a href="#yhteystiedot">Yhteystiedot</a></li>
+        </ul>
+        <div class="Drawer-foot">
+          <p>Aurinkolantie 5, 15560 Nastola</p>
+          <p><a href="mailto:info@nastolanaurinkolinna.fi">info@nastolanaurinkolinna.fi</a></p>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__media">
+        <img src="./images/ulkokuva.jpg"
+             alt="Nastolan Aurinkolinnan keltainen jugendjulkisivu, vihreä peltikatto, valkoinen pergola ja mäntypuut aurinkoisena kesäpäivänä"
+             class="hero__img"
+             fetchpriority="high"
+             width="1200"
+             height="801">
+        <div class="hero__scrim" aria-hidden="true"></div>
+      </div>
+      <div class="container hero__content">
+        <span class="eyebrow hero__eyebrow">Asunto Oy Nastolan Aurinkola · Nastola</span>
+        <h1 id="page-heading" tabindex="-1">Vuosisatainen jugendlinna Salpausselän harjulla</h1>
+        <p class="hero__lead">
+          Vuonna 1924 valmistunut, rakkaudella saneerattu arvokiinteistö ja palkittu yhteisöllinen taloyhtiö.
+          Linnan historiallisten seinien suojissa toimivat myös alueen asukkaita ja vieraita palvelevat yritykset —
+          muun muassa Room4u Oy:n <strong>LinnaGym</strong> ja vuokrattava <strong>saunaosasto</strong>.
+        </p>
+        <div class="btn-group">
+          <a href="./linnagym.html" class="btn btn--gold">Tutustu LinnaGymiin</a>
+          <a href="./sauna.html" class="btn btn--outline-light">Vuokrattava saunaosasto</a>
+          <a href="./historia.html" class="btn btn--outline-light">Linnan tarina</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERITAGE & AWARDS STRIP -->
+    <section class="heritage-strip" aria-label="Palkinnot ja merkkipaalut">
+      <div class="container">
+        <ul class="heritage-strip__grid">
+          <li class="heritage-stat">
+            <span class="heritage-stat__value">100+ vuotta historiaa</span>
+            <span class="heritage-stat__label">Wäinö G. Palmqvistin jugendlinna (1924), SR-1 suojeltu</span>
+          </li>
+          <li class="heritage-stat">
+            <span class="heritage-stat__value">Suomen kaunein</span>
+            <span class="heritage-stat__label">Suomen kaunein asuinrakennus — Ilta-Sanomat 2019</span>
+          </li>
+          <li class="heritage-stat">
+            <span class="heritage-stat__value">Päijät-Hämeen paras</span>
+            <span class="heritage-stat__label">Vuoden taloyhtiö — Kiinteistöliitto 2022</span>
+          </li>
+          <li class="heritage-stat">
+            <span class="heritage-stat__value">Lahden kaunein</span>
+            <span class="heritage-stat__label">Lahden kaunein asuinrakennus — ESS 2016</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TALOYHTIÖ OVERVIEW -->
+    <section class="section" id="taloyhtio">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow">Taloyhtiö &amp; Yhteisöllisyys</span>
+            <h2>Arvokiinteistö, jossa historia ja moderni arki kohtaavat</h2>
+            <p class="lead">
+              Nastolan Aurinkolinna (Asunto Oy Nastolan Aurinkola) on 30 uniikin kodin muodostama yhteisöllinen
+              taloyhtiö Kruunun alueella, mäntyvaltaisen soraharjun etelärinteellä.
+            </p>
+            <p>
+              Alun perin vuonna 1924 Salpausselän lastenparantolaksi valmistunut kivilinna palautettiin alkuperäiseen
+              loistoonsa vuodesta 2012 alkaen toteutetussa ryhmärakennushankkeessa. Käytävillä historia on läsnä
+              valokuva- ja arkkitehtipiirustusnäyttelynä, kun taas arjesta nautitaan poikkeuksellisen monipuolisissa
+              yhteistiloissa — pihapiirin pergolasta ja pelikentästä aina elokuvahuoneeseen ja omaan mehiläistarhaan saakka.
+            </p>
+            <ul class="feature-list">
+              <li><strong>Vahva yhteishenki:</strong> Yhteiset pihatalkoot, venetsialaiset, elokuvaillat ja aktiivinen naapuriapu.</li>
+              <li><strong>Arkea helpottavat palvelut:</strong> Oma Postin Smartpost-automaatti, 12-paikkainen sähköautojen latauskatos, DNA-kuitu ja yhteistulostus.</li>
+              <li><strong>Luonto suoraan kotiovelta:</strong> 26 kilometrin ulkoilu- ja latuverkosto sekä Liikuntakeskus Pajulahti lähellä.</li>
+            </ul>
+            <div class="btn-group">
+              <a href="./historia.html#yhteistilat" class="btn btn--primary">Tutustu yhteistiloihin</a>
+              <a href="https://linna.folla.fi/" class="btn btn--outline" target="_blank" rel="noopener">Asukkaiden tilavaraus (Folla)</a>
+            </div>
+          </div>
+
+          <figure class="photo-frame">
+            <img src="./images/ilmakuva-kesa.jpg"
+                 alt="Ilmakuva Nastolan Aurinkolinnan kuparinvihreästä katosta, pihapiirin pergolasta ja ympäröivästä mäntymetsästä"
+                 loading="lazy"
+                 width="1200"
+                 height="674">
+            <figcaption>Nastolan Aurinkolinna Salpausselän harjulla — Aurinkolantie 5, 15560 Nastola.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM4U SPOTLIGHT 1: LINNAGYM -->
+    <section class="section section--stone" id="linnagym-esittely">
+      <div class="container">
+        <div class="split split--reverse">
+          <div>
+            <span class="eyebrow">Room4u Oy · Kuntosali</span>
+            <h2>LinnaGym — monipuolinen kuntosali linnan kellarikerroksessa</h2>
+            <p class="lead">
+              Room4u Oy:n ylläpitämä <strong>LinnaGym</strong> tarjoaa ammattitason laitekannan rauhallisessa ja
+              valoisassa kellarikerroksen miljöössä. Sali palvelee sekä Aurinkolinnan asukkaita että Kruunun alueen naapureita.
+            </p>
+
+            <div class="fact-pills">
+              <div class="fact-pill">
+                <span class="fact-pill__label">Avoinna joka päivä</span>
+                <span class="fact-pill__val">07.00–23.00</span>
+              </div>
+              <div class="fact-pill">
+                <span class="fact-pill__label">Kulku salille</span>
+                <span class="fact-pill__val">Oviku-mobiiliavain</span>
+              </div>
+              <div class="fact-pill">
+                <span class="fact-pill__label">Asukkaat &amp; osakkaat</span>
+                <span class="fact-pill__val">12 € / kk</span>
+              </div>
+              <div class="fact-pill">
+                <span class="fact-pill__label">Kruunun alue</span>
+                <span class="fact-pill__val">16 € / kk</span>
+              </div>
+            </div>
+
+            <p>
+              Salilta löytyvät kattavat kunto- ja aerobiset laitteet (juoksumatto, crosstrainer, soutulaite, kuntopyörä,
+              2 spinning-pyörää), 16 painopakallista lihaskuntolaitetta sekä monipuoliset vapaat painot 1–35 kg.
+            </p>
+            <div class="btn-group mt-2">
+              <a href="./linnagym.html" class="btn btn--primary">Lue lisää LinnaGymistä &amp; laitteista</a>
+              <a href="./linnagym.html#liity" class="btn btn--outline">Kysy jäsenyydestä</a>
+            </div>
+          </div>
+
+          <figure class="photo-frame">
+            <img src="./images/kuntosali.jpg"
+                 alt="LinnaGymin valoisa kellarikerroksen kuntosali kaari-ikkunoineen, painopakallisine laitteineen ja spinning-pyörineen"
+                 loading="lazy"
+                 width="1200"
+                 height="800">
+            <figcaption>LinnaGym toimii Aurinkolinnan kellarikerroksessa — sisäänpääsy kätevästi Ovikun mobiiliavaimella.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM4U SPOTLIGHT 2: SAUNAOSASTO (DARK LUXURY BAND) -->
+    <section class="section section--dark" id="saunaosasto-esittely">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow">Room4u Oy · Vuokrattava saunaosasto</span>
+            <h2>Tunnelmallinen saunaosasto saunailtoihin, kokouksiin ja juhliin</h2>
+            <p class="lead">
+              Room4u Oy vuokraa Aurinkolinnan historiallisessa miljöössä sijaitsevaa edustavaa sauna- ja
+              oleskelutilakokonaisuutta yksityis- ja yritysryhmille — jopa 12 hengen seurueille.
+            </p>
+
+            <div class="fact-pills">
+              <div class="fact-pill">
+                <span class="fact-pill__label">Henkilömäärä</span>
+                <span class="fact-pill__val">Jopa 12 hlö</span>
+              </div>
+              <div class="fact-pill">
+                <span class="fact-pill__label">Vuokrausaika</span>
+                <span class="fact-pill__val">Klo 08–24</span>
+              </div>
+              <div class="fact-pill">
+                <span class="fact-pill__label">Lisäpalvelu</span>
+                <span class="fact-pill__val">Poreallas</span>
+              </div>
+              <div class="fact-pill">
+                <span class="fact-pill__label">Tarjoilut</span>
+                <span class="fact-pill__val">Omat ruoat ok</span>
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li><strong>Tilava sauna &amp; pesutilat:</strong> Laadukkaat löylyt sekä siistit suihku- ja WC-tilat.</li>
+              <li><strong>Viihtyisä oleskelu- ja kokoustila:</strong> TV, nopea WiFi ja Bluetooth-äänentoisto illanviettoon tai tiimipäivään.</li>
+              <li><strong>Keittiö &amp; astiat valmiina:</strong> Pieni keittiö tarjoilujen säilytykseen — voit tuoda omat ruoat ja juomat.</li>
+            </ul>
+
+            <div class="btn-group">
+              <a href="./sauna.html" class="btn btn--gold">Tutustu saunaosastoon</a>
+              <a href="./sauna.html#varaustiedustelu" class="btn btn--outline-light">Tee varaustiedustelu</a>
+            </div>
+          </div>
+
+          <figure class="photo-frame">
+            <img src="./images/saunaosasto-esikatselu.jpg"
+                 alt="Havainnekuva modernista ja tunnelmallisesta saunaosastosta ja oleskelutilasta historiallisessa kivijalassa"
+                 loading="lazy"
+                 width="1200"
+                 height="800">
+            <figcaption>Havainnekuva esikatselua varten — vaihdettavissa suoraan Room4u Oy:n oikeisiin saunakuviin.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHER BUSINESSES & RENTABLE SPACES -->
+    <section class="section section--surface" id="palvelut">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Muut palvelut &amp; tilat linnassa</span>
+          <h2>Hyvinvointia, elämyksiä ja yhteisiä tiloja saman katon alla</h2>
+          <p class="lead">
+            Room4u Oy:n palveluiden lisäksi Aurinkolinnassa palvelee hierojayrittäjä, ja linnan erityistiloja on
+            vuokrattavissa myös kokous-, elokuva- ja majoituskäyttöön.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card__media">
+              <img src="./images/hieronta-banner.jpg"
+                   alt="Aurinkolinnan hierojan palvelut ensimmäisessä kerroksessa"
+                   loading="lazy"
+                   width="1300"
+                   height="279">
+            </div>
+            <div class="card__body">
+              <span class="badge badge--light-gold">Yritys linnassa · Liikehuoneisto A 6</span>
+              <h3>Koulutettu hieroja Minna Halme</h3>
+              <p>
+                Perinteistä hierontaa ja Kolumbiasta lähtöisin olevaa maderohierontaa linnan ensimmäisessä kerroksessa.
+                Oma asiakaspysäköinti talon länsikulmalla. Puh. <a href="tel:+358400185067">040 018 5067</a>.
+              </p>
+              <div class="card__footer">
+                <a href="https://varaa.timma.fi/hierojaminnahalme" class="btn btn--outline btn--sm" target="_blank" rel="noopener">Varaa aika Timmasta</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <img src="./images/mediahuone.jpg"
+                   alt="Aurinkolinnan kellarikerroksen mediahuone 150-tuumaisella valkokankaalla, punaisilla verhoilla ja säkkituoleilla"
+                   loading="lazy"
+                   width="1200"
+                   height="800">
+            </div>
+            <div class="card__body">
+              <span class="badge">Kellarikerros · Vuokrattavissa</span>
+              <h3>Mediahuone &amp; elokuvateatteri</h3>
+              <p>
+                150″ valkokangas, 4K-videotykki, 5.1-äänentoisto, isot säkkituolit, jääkaappi ja mikro sekä 4–5 työpistettä.
+                Asukkaille 7 €/h tai 30 €/pv — yrityksille ja ryhmille 60 €/pv.
+              </p>
+              <div class="card__footer">
+                <a href="#yhteystiedot" class="btn btn--outline btn--sm">Tiedustele ryhmävuokrausta</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <img src="./images/pergola.jpg"
+                   alt="Valkoinen pergola- ja grillauspaikka Aurinkolinnan vihreällä pihanurmella mäntypuiden edessä"
+                   loading="lazy"
+                   width="1200"
+                   height="801">
+            </div>
+            <div class="card__body">
+              <span class="badge">Taloyhtiön pihapiiri &amp; majoitus</span>
+              <h3>Vierashuone, pergola &amp; piha</h3>
+              <p>
+                Kalustettu pikkuyksiö vieraille (asukkaille 30–50 €/yö, ulkopuolisille 65 €/yö avaimet käteen),
+                pihan pergola-grillauspaikka, lentopallo-/pelikenttä ja oma Aurinkolinna-hunaja.
+              </p>
+              <div class="card__footer">
+                <a href="./historia.html#yhteistilat" class="btn btn--outline btn--sm">Kaikki yhteistilat</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY TEASER -->
+    <section class="section section--stone">
+      <div class="container">
+        <div class="split">
+          <figure class="photo-frame">
+            <img src="./images/historia-1920.jpg"
+                 alt="Arkistokuva Salpausselän parantolan eli Nastolan Aurinkolinnan rakennusvaiheista 1920-luvulla"
+                 loading="lazy"
+                 width="1400"
+                 height="700">
+            <figcaption>Salpausselän parantolan rakennusvaiheita 1920-luvulla — arkkitehti Wäinö G. Palmqvist, urakoitsija Oy Kreuger &amp; Toll Ab.</figcaption>
+          </figure>
+
+          <div>
+            <span class="eyebrow">1921–2026 · Kulttuuriperintö</span>
+            <h2>Salpausselän parantolasta palkituksi kotilinnaksi</h2>
+            <p class="lead">
+              Harvalla suomalaisella asuinrakennuksella on takanaan yhtä värikäs satavuotinen elämä kuin Nastolan Aurinkolinnalla.
+            </p>
+            <p>
+              Arkkitehti Wäinö Gustaf Palmqvist suunnitteli rakennuksen pengermäisine eteläparvekkeineen keräämään
+              maksimaalisesti auringonvaloa ja harjun raikasta mäntyilmaa. Matka lastenparantolasta sotasairaalaksi,
+              hoitokodiksi, vastaanottokeskukseksi ja lopulta vuonna 2012 alkaneen täydellisen saneerauksen myötä
+              uuteen kukoistukseen on tallennettu myös linnan käytävien pysyvään valokuvanäyttelyyn.
+            </p>
+            <div class="btn-group mt-2">
+              <a href="./historia.html" class="btn btn--primary">Lue koko satavuotinen tarina</a>
+              <a href="./galleria.html" class="btn btn--outline">Selaa kuvagalleriaa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & INQUIRY -->
+    <section class="section" id="yhteystiedot">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Yhteystiedot &amp; saapuminen</span>
+          <h2>Ota yhteyttä taloyhtiöön tai linnan palveluihin</h2>
+          <p class="lead">
+            Sijaitsemme aivan Nastolan keskusta-taajamassa Kruunun asuinalueella — vain 15 minuutin ajomatkan
+            päässä Lahdesta ja alle 2 km Nastolan rautatieasemalta.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <dl class="contact-list">
+              <div>
+                <dt>Käyntiosoite</dt>
+                <dd>
+                  <strong>Asunto Oy Nastolan Aurinkola</strong><br>
+                  Aurinkolantie 5, 15560 Nastola (Lahti)
+                </dd>
+              </div>
+              <div>
+                <dt>Taloyhtiön edustaja</dt>
+                <dd>
+                  Matti Pietilä<br>
+                  Puhelin: <a href="tel:+358505340568">+358 (0)50 534 0568</a><br>
+                  Sähköposti: <a href="mailto:info@nastolanaurinkolinna.fi">info@nastolanaurinkolinna.fi</a>
+                </dd>
+              </div>
+              <div>
+                <dt>Postiosoite &amp; Y-tunnus</dt>
+                <dd>
+                  Suksitie 10, 16300 Orimattila<br>
+                  Y-tunnus: 2493765-8
+                </dd>
+              </div>
+              <div>
+                <dt>Linnassa toimivat yritykset</dt>
+                <dd>
+                  <strong>Room4u Oy</strong> — <a href="./linnagym.html">LinnaGym</a> &amp; <a href="./sauna.html">Vuokrattava saunaosasto</a><br>
+                  <strong>Koulutettu hieroja Minna Halme</strong> — Liikehuoneisto A 6, <a href="tel:+358400185067">040 018 5067</a> (<a href="https://varaa.timma.fi/hierojaminnahalme" target="_blank" rel="noopener">Timma</a>)
+                </dd>
+              </div>
+              <div>
+                <dt>Asukkaiden sähköinen varausjärjestelmä</dt>
+                <dd>
+                  Taloyhtiön oman saunan ja mediahuoneen varaukset: <a href="https://linna.folla.fi/" target="_blank" rel="noopener">linna.folla.fi</a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="form-card">
+            <h3 id="contact-form-title">Lähetä yhteydenotto tai tiedustelu</h3>
+            <p class="text-muted">Valitse aihe, niin viesti ohjautuu oikealle taholle julkaistussa versiossa.</p>
+
+            <form action="#yhteystiedot" method="POST" aria-labelledby="contact-form-title" data-inquiry-form novalidate>
+              <div class="form-grid">
+                <fieldset class="radio-group">
+                  <legend>Yhteydenoton aihe</legend>
+                  <div class="radio-option">
+                    <input type="radio" id="topic-taloyhtio" name="aihe" value="Taloyhtiö ja yleiset asiat" checked>
+                    <label for="topic-taloyhtio">Taloyhtiö, esittelykierros tai yleinen asia</label>
+                  </div>
+                  <div class="radio-option">
+                    <input type="radio" id="topic-gym" name="aihe" value="LinnaGym (Room4u Oy)">
+                    <label for="topic-gym">LinnaGym — kuntosalijäsenyys (Room4u Oy)</label>
+                  </div>
+                  <div class="radio-option">
+                    <input type="radio" id="topic-sauna" name="aihe" value="Saunaosaston vuokraus (Room4u Oy)">
+                    <label for="topic-sauna">Saunaosaston vuokraus (Room4u Oy)</label>
+                  </div>
+                  <div class="radio-option">
+                    <input type="radio" id="topic-tilat" name="aihe" value="Mediahuone tai vierashuone">
+                    <label for="topic-tilat">Mediahuoneen tai vierashuoneen vuokraus</label>
+                  </div>
+                </fieldset>
+
+                <div class="field">
+                  <label for="contact-name">Nimi <span aria-hidden="true">*</span></label>
+                  <input type="text" id="contact-name" name="nimi" required autocomplete="name" enterkeyhint="next" data-error="contact-name-err">
+                  <div id="contact-name-err" class="error-msg">Virhe: Kirjoita nimesi, jotta voimme vastata sinulle.</div>
+                </div>
+
+                <div class="field">
+                  <label for="contact-email">Sähköpostiosoite <span aria-hidden="true">*</span></label>
+                  <span id="contact-email-hint" class="field__hint">Muoto: etunimi.sukunimi@esimerkki.fi</span>
+                  <input type="email" id="contact-email" name="sahkoposti" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="contact-email-hint" data-error="contact-email-err">
+                  <div id="contact-email-err" class="error-msg">Virhe: Anna voimassa oleva sähköpostiosoite (esim. nimi@esimerkki.fi).</div>
+                </div>
+
+                <div class="field">
+                  <label for="contact-phone">Puhelinnumero (valinnainen)</label>
+                  <input type="tel" id="contact-phone" name="puhelin" autocomplete="tel" enterkeyhint="next">
+                </div>
+
+                <div class="field">
+                  <label for="contact-message">Viesti <span aria-hidden="true">*</span></label>
+                  <textarea id="contact-message" name="viesti" required minlength="10" enterkeyhint="done" data-error="contact-msg-err"></textarea>
+                  <div id="contact-msg-err" class="error-msg">Virhe: Kirjoita lyhyt viesti (vähintään 10 merkkiä).</div>
+                </div>
+
+                <div>
+                  <button type="submit" class="btn btn--primary">Lähetä tiedustelu</button>
+                </div>
+
+                <div data-form-status role="status" aria-live="polite" hidden></div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <iframe
+          class="map-frame"
+          title="Nastolan Aurinkolinnan sijainti Google Maps -kartalla (Aurinkolantie 5, Nastola)"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d4608.426099437243!2d25.91666461785693!3d60.9457666839146!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x81d06c469fc0c148!2sNastolan+Aurinkolinna!5e0!3m2!1sfi!2sfi!4v1554794261132!5m2!1sfi!2sfi">
+        </iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="./images/logo-tumma.png" alt="Nastolan Aurinkolinna" class="footer-logo" width="108" height="61" loading="lazy">
+          <p class="text-muted">
+            Asunto Oy Nastolan Aurinkola — historiallinen jugendlinna ja palkittu yhteisöllinen taloyhtiö Nastolan Kruunussa.
+          </p>
+        </div>
+
+        <div>
+          <h2>Sivusto</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">Etusivu</a></li>
+            <li><a href="./historia.html">Historia &amp; Taloyhtiö</a></li>
+            <li><a href="./historia.html#yhteistilat">Yhteistilat &amp; Palvelut</a></li>
+            <li><a href="./galleria.html">Kuvagalleria</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Yritykset linnassa</h2>
+          <ul class="footer-links">
+            <li><a href="./linnagym.html">LinnaGym (Room4u Oy)</a></li>
+            <li><a href="./sauna.html">Vuokrattava saunaosasto (Room4u Oy)</a></li>
+            <li><a href="https://varaa.timma.fi/hierojaminnahalme" target="_blank" rel="noopener">Hieroja Minna Halme (Timma)</a></li>
+            <li><a href="https://linna.folla.fi/" target="_blank" rel="noopener">Asukkaiden tilavaraus (Folla)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Yhteystiedot</h2>
+          <ul class="footer-links">
+            <li>Aurinkolantie 5, 15560 Nastola</li>
+            <li><a href="mailto:info@nastolanaurinkolinna.fi">info@nastolanaurinkolinna.fi</a></li>
+            <li><a href="tel:+358505340568">+358 (0)50 534 0568</a></li>
+            <li>Y-tunnus: 2493765-8</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; Asunto Oy Nastolan Aurinkola · Nastolan Aurinkolinna</span>
+        <span>Aurinkolantie 5, 15560 Nastola</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

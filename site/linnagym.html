@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>LinnaGym — Room4u Oy | Nastolan Aurinkolinna</title>
+  <meta name="description" content="Room4u Oy:n ylläpitämä LinnaGym toimii Nastolan Aurinkolinnan kellarikerroksessa. Avoinna joka päivä klo 7–23 Ovikun mobiiliavaimella, kattava laitekanta.">
+  <link rel="icon" type="image/png" href="./images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Siirry pääsisältöön</a>
+
+  <div class="preview-ribbon" role="note">
+    <strong>Esikatseluversio:</strong> Uudistettu <code>nastolanaurinkolinna.fi/linnagym</code> — Room4u Oy:n kuntosalisivu.
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="./index.html" class="brand">
+        <img src="./images/logo-vaalea.png" alt="Nastolan Aurinkolinna" class="brand__logo" width="74" height="44">
+        <span class="brand__meta">
+          <span class="brand__name">Nastolan Aurinkolinna</span>
+          <span class="brand__sub">As. Oy Nastolan Aurinkola · 1924</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Päävalikko">
+        <ul>
+          <li><a href="./index.html">Etusivu</a></li>
+          <li><a href="./linnagym.html" aria-current="page">LinnaGym</a></li>
+          <li><a href="./sauna.html">Saunaosasto</a></li>
+          <li><a href="./historia.html">Historia &amp; Taloyhtiö</a></li>
+          <li><a href="./galleria.html">Galleria</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#liity" class="btn btn--primary btn--sm header-cta">Liity salille</a>
+        <button id="drawer-open" type="button" class="menu-trigger" aria-expanded="false" aria-controls="nav-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          Valikko
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog class="Drawer" id="nav-drawer" aria-label="Sivuston valikko">
+    <div class="Drawer-scroller">
+      <nav class="Drawer-sheet" aria-label="Mobiilivalikko">
+        <div class="Drawer-head">
+          <span class="Drawer-title">Nastolan Aurinkolinna</span>
+          <button id="drawer-close" type="button" class="Drawer-close" aria-label="Sulje valikko" autofocus>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <ul class="Drawer-nav">
+          <li><a href="./index.html">Etusivu</a></li>
+          <li><a href="./linnagym.html" aria-current="page">LinnaGym (Room4u)</a></li>
+          <li><a href="./sauna.html">Saunaosasto (Room4u)</a></li>
+          <li><a href="./historia.html">Historia &amp; Taloyhtiö</a></li>
+          <li><a href="./galleria.html">Galleria</a></li>
+          <li><a href="./index.html#yhteystiedot">Yhteystiedot</a></li>
+        </ul>
+        <div class="Drawer-foot">
+          <p>LinnaGym · Room4u Oy</p>
+          <p>Aurinkolantie 5, 15560 Nastola</p>
+        </div>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+    <section class="hero hero--subpage">
+      <div class="hero__media">
+        <img src="./images/kuntosali.jpg"
+             alt="LinnaGymin kuntosali Aurinkolinnan kellarikerroksessa kaari-ikkunoineen ja kuntoilulaitteineen"
+             class="hero__img"
+             fetchpriority="high"
+             width="1200"
+             height="800">
+        <div class="hero__scrim" aria-hidden="true"></div>
+      </div>
+      <div class="container hero__content">
+        <span class="eyebrow hero__eyebrow">Room4u Oy · Aurinkolinnan kellarikerros</span>
+        <h1 id="page-heading" tabindex="-1">LinnaGym</h1>
+        <p class="hero__lead">
+          Rauhallinen ja monipuolinen lähikuntosali ammattitason laitekannalla Nastolan Aurinkolinnan kivijalassa.
+          Avoinna vuoden jokaisena päivänä klo 7–23 kätevällä mobiiliavaimella.
+        </p>
+        <div class="btn-group">
+          <a href="#liity" class="btn btn--gold">Aloita treenaaminen</a>
+          <a href="#laitteet" class="btn btn--outline-light">Katso laiteluettelo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="heritage-strip" aria-label="LinnaGymin perustiedot">
+      <div class="container">
+        <ul class="heritage-strip__grid">
+          <li class="heritage-stat">
+            <span class="heritage-stat__value">Ma–Su 07–23</span>
+            <span class="heritage-stat__label">Joustavat treeniajat vuoden jokaisena päivänä</span>
+          </li>
+          <li class="heritage-stat">
+            <span class="heritage-stat__value">Oviku-mobiiliavain</span>
+            <span class="heritage-stat__label">Helppo kulku omalla älypuhelimella</span>
+          </li>
+          <li class="heritage-stat">
+            <span class="heritage-stat__value">12 € / kk</span>
+            <span class="heritage-stat__label">Aurinkolinnan asukkaille ja osakkaille</span>
+          </li>
+          <li class="heritage-stat">
+            <span class="heritage-stat__value">16 € / kk</span>
+            <span class="heritage-stat__label">Muille Kruunun alueen asukkaille</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRICING & OVERVIEW -->
+    <section class="section">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow">Hinnasto &amp; toimintaperiaate</span>
+            <h2>Helppo, lähellä ja aidosti edullinen</h2>
+            <p class="lead">
+              LinnaGym on Room4u Oy:n operoima kuntosali Aurinkolinnan kellarikerroksessa. Salia kehitetään
+              käyttäjiä kuunnellen, ja sen rauhallinen tunnelma sopii erinomaisesti sekä aloittelijoille että
+              tavoitteellisille harjoittelijoille.
+            </p>
+            <p>
+              Treenin jälkeen palautumista täydentävät saman katon alla toimivan koulutetun hierojan
+              (<a href="https://varaa.timma.fi/hierojaminnahalme" target="_blank" rel="noopener">Minna Halme, liikehuoneisto A 6</a>)
+              palvelut sekä pihalta suoraan lähtevät Salpausselän ulkoilureitit.
+            </p>
+
+            <div class="table-wrap mt-2">
+              <table class="data-table">
+                <caption>LinnaGymin jäsenyyshinnasto</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Käyttäjäryhmä</th>
+                    <th scope="col">Kuukausimaksu</th>
+                    <th scope="col">Vuosimaksu</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Aurinkolinnan asukkaat ja osakkaat</th>
+                    <td><strong>12 € / kk</strong></td>
+                    <td><strong>120 € / vuosi</strong> (2 kk veloituksetta)</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Kruunun alueen muut asukkaat</th>
+                    <td><strong>16 € / kk</strong></td>
+                    <td><strong>160 € / vuosi</strong> (2 kk veloituksetta)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-muted mt-1"><small>Tarkista ajantasaiset hinnat ja maksukäytännöt Room4u Oy:ltä ennen julkaisua.</small></p>
+          </div>
+
+          <div>
+            <span class="eyebrow">Näin pääset alkuun</span>
+            <h3>Kolme askelta treeniin</h3>
+            <ol class="steps-grid mt-2">
+              <li class="step-card">
+                <h4>Ota yhteyttä</h4>
+                <p class="text-muted">Ilmoita kiinnostuksestasi alla olevalla lomakkeella tai suoraan Room4u Oy:lle ja valitse kuukausi- tai vuosijäsenyys.</p>
+              </li>
+              <li class="step-card">
+                <h4>Aktivoi Oviku</h4>
+                <p class="text-muted">Saat henkilökohtaisen kulkuoikeuden Ovikun mobiiliavainsovellukseen suoraan puhelimeesi.</p>
+              </li>
+              <li class="step-card">
+                <h4>Treenaa 07–23</h4>
+                <p class="text-muted">Avaa ovi puhelimella ja treenaa omassa tahdissasi joka viikonpäivä klo 7.00–23.00.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPMENT LIST -->
+    <section class="section section--stone" id="laitteet">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Ammattitason varustelu</span>
+          <h2>LinnaGymin laitteet ja välineet</h2>
+          <p class="lead">
+            Kattava valikoima aerobisia kuntolaitteita, painopakallisia laitteita ja vapaita painoja koko kehon harjoitteluun.
+          </p>
+        </div>
+
+        <div class="equipment-grid">
+          <article class="equipment-card">
+            <h3>Kuntolaitteet</h3>
+            <ul>
+              <li>Juoksumatto</li>
+              <li>Crosstrainer</li>
+              <li>Kuntopyörä</li>
+              <li>2 spinning-pyörää</li>
+              <li>Soutulaite</li>
+            </ul>
+          </article>
+
+          <article class="equipment-card">
+            <h3>Painopakalliset laitteet</h3>
+            <ul>
+              <li>Jalkaprässi</li>
+              <li>Jalkojen ojennus- ja koukistuslaitteet</li>
+              <li>Pakaralaite</li>
+              <li>Lonkan loitontaja- ja lähentäjälaitteet</li>
+              <li>Ylätalja &amp; alatalja</li>
+              <li>Ristikkäistalja</li>
+              <li>Penkki &amp; vaakapunnerruslaite</li>
+              <li>Pystypunnerruslaite</li>
+              <li>Rintapunnerrus &amp; rintarutistus</li>
+              <li>Alaselkälaite &amp; vatsarutistuslaite</li>
+            </ul>
+          </article>
+
+          <article class="equipment-card">
+            <h3>Muut laitteet</h3>
+            <ul>
+              <li>Dippilaite (kehonpainolaite)</li>
+              <li>Säädettävä vino-/tasapenkki</li>
+              <li>Tärinälaite</li>
+            </ul>
+          </article>
+
+          <article class="equipment-card">
+            <h3>Vapaat painot &amp; välineet</h3>
+            <ul>
+              <li>Käsipainot ja kahvakuulat (1–35 kg)</li>
+              <li>Bodypump-tanko</li>
+              <li>Jumppa- ja joogamatot</li>
+              <li>Steppilaudat</li>
+              <li>Voimapyörä (vatsapyörä)</li>
+              <li>Jumppakepit, puhalluspallot ym.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--surface">
+      <div class="container container--narrow">
+        <div class="section-header">
+          <span class="eyebrow">Usein kysyttyä</span>
+          <h2>Kysymyksiä LinnaGymistä</h2>
+        </div>
+
+        <div class="accordion">
+          <details>
+            <summary>Kuka voi käyttää LinnaGymiä?</summary>
+            <div class="accordion__panel">
+              <p>LinnaGym on tarkoitettu ensisijaisesti Nastolan Aurinkolinnan asukkaille ja osakkaille sekä lähialueen (Kruunun alueen) asukkaille. Näin salin käyttöaste pysyy miellyttävän rauhallisena ilman ruuhkia.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Miten sisäänpääsy kellarikerrokseen toimii?</summary>
+            <div class="accordion__panel">
+              <p>Salille kuljetaan Ovikun mobiiliavaimella, joka aktivoidaan älypuhelimeesi jäsenyyden alkaessa. Salilla on kulkuoikeus joka päivä klo 7.00–23.00.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Voiko saliin tutustua ennen jäsenyyden aloittamista?</summary>
+            <div class="accordion__panel">
+              <p>Kyllä! Laita alla olevalla lomakkeella viesti Room4u Oy:lle, niin sovitaan lyhyt tutustumiskäynti LinnaGymiin.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Onko pihalla pysäköintitilaa salin käyttäjille?</summary>
+            <div class="accordion__panel">
+              <p>Aurinkolinnan pihapiirissä (Aurinkolantie 5) on vieraspysäköintipaikkoja. Monille Kruunun alueen asukkaille sali on kuitenkin kätevimmin saavutettavissa kävellen tai pyörällä.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN / INQUIRY FORM -->
+    <section class="section section--stone" id="liity">
+      <div class="container container--narrow">
+        <div class="form-card">
+          <span class="eyebrow">Room4u Oy · LinnaGym</span>
+          <h2 id="gym-form-title">Liity jäseneksi tai kysy tutustumiskäyntiä</h2>
+          <p class="text-muted">Jätä yhteystietosi, niin Room4u Oy palaa sinulle jäsenyyteen ja Oviku-mobiiliavaimeen liittyen.</p>
+
+          <form action="#liity" method="POST" aria-labelledby="gym-form-title" data-inquiry-form novalidate>
+            <div class="form-grid">
+              <fieldset class="radio-group">
+                <legend>Valitse haluamasi vaihtoehto</legend>
+                <div class="radio-option">
+                  <input type="radio" id="gym-asukas" name="aihe" value="LinnaGym — Asukas / osakas (12 €/kk tai 120 €/v)" checked>
+                  <label for="gym-asukas">Aurinkolinnan asukas / osakas (12 €/kk tai 120 €/vuosi)</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="gym-kruunu" name="aihe" value="LinnaGym — Kruunun alueen asukas (16 €/kk tai 160 €/v)">
+                  <label for="gym-kruunu">Kruunun alueen asukas (16 €/kk tai 160 €/vuosi)</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="gym-tutustu" name="aihe" value="LinnaGym — Tutustumiskäynti">
+                  <label for="gym-tutustu">Haluan sopia tutustumiskäynnin</label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="gym-name">Nimi <span aria-hidden="true">*</span></label>
+                <input type="text" id="gym-name" name="nimi" required autocomplete="name" enterkeyhint="next" data-error="gym-name-err">
+                <div id="gym-name-err" class="error-msg">Virhe: Kirjoita nimesi.</div>
+              </div>
+
+              <div class="field">
+                <label for="gym-email">Sähköpostiosoite <span aria-hidden="true">*</span></label>
+                <span id="gym-email-hint" class="field__hint">Muoto: etunimi.sukunimi@esimerkki.fi</span>
+                <input type="email" id="gym-email" name="sahkoposti" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="gym-email-hint" data-error="gym-email-err">
+                <div id="gym-email-err" class="error-msg">Virhe: Anna kelvollinen sähköpostiosoite.</div>
+              </div>
+
+              <div class="field">
+                <label for="gym-phone">Puhelinnumero (Oviku-mobiiliavainta varten) <span aria-hidden="true">*</span></label>
+                <input type="tel" id="gym-phone" name="puhelin" required autocomplete="tel" enterkeyhint="next" data-error="gym-phone-err">
+                <div id="gym-phone-err" class="error-msg">Virhe: Anna puhelinnumerosi mobiiliavaimen aktivointia varten.</div>
+              </div>
+
+              <div class="field">
+                <label for="gym-msg">Lisätiedot (esim. kuukausi- vai vuosimaksu, asunnon numero)</label>
+                <textarea id="gym-msg" name="viesti" enterkeyhint="done"></textarea>
+              </div>
+
+              <div class="btn-group">
+                <button type="submit" class="btn btn--primary">Lähetä jäsenyystiedustelu</button>
+                <a href="./sauna.html" class="btn btn--outline">Tutustu myös saunaosastoon</a>
+              </div>
+
+              <div data-form-status role="status" aria-live="polite" hidden></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="./images/logo-tumma.png" alt="Nastolan Aurinkolinna" class="footer-logo" width="108" height="61" loading="lazy">
+          <p class="text-muted">LinnaGym toimii Nastolan Aurinkolinnan kellarikerroksessa. Salin operoinnista vastaa Room4u Oy.</p>
+        </div>
+        <div>
+          <h2>Sivusto</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">Etusivu</a></li>
+            <li><a href="./linnagym.html">LinnaGym</a></li>
+            <li><a href="./sauna.html">Saunaosasto</a></li>
+            <li><a href="./historia.html">Historia &amp; Taloyhtiö</a></li>
+            <li><a href="./galleria.html">Kuvagalleria</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Yhteystiedot</h2>
+          <ul class="footer-links">
+            <li>Aurinkolantie 5, 15560 Nastola</li>
+            <li><a href="mailto:info@nastolanaurinkolinna.fi">info@nastolanaurinkolinna.fi</a></li>
+            <li><a href="tel:+358505340568">+358 (0)50 534 0568</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; Asunto Oy Nastolan Aurinkola · Room4u Oy / LinnaGym</span>
+        <span>Aurinkolantie 5, 15560 Nastola</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

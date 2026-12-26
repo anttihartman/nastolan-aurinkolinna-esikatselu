@@ -1,0 +1,4 @@
+# Estää väliaikaisen esikatseluosoitteen indeksoinnin hakukoneisiin.
+# Vaihda "Allow: /" ennen varsinaista domain-julkaisua.
+User-agent: *
+Disallow: /
