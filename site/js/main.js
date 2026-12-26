@@ -314,7 +314,7 @@
           statusEl.className = 'form-status form-status--success';
           statusEl.textContent =
             `Kiitos, ${name}! Lomake tarkistettiin onnistuneesti (aihe: ${topic}). ` +
-            'Tämä on paikallinen esikatseluversio — viestiä ei vielä lähetetä sähköpostiin ennen julkaisua.';
+            'Tämä on esikatseluversio — viestiä ei vielä lähetetä sähköpostiin ennen julkaisua.';
         }
         form.reset();
         setTimeout(() => {

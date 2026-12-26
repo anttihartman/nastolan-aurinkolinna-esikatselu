@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Nastolan Aurinkolinna — Saunaosaston suoravaraus (Room4u Oy)
-   Täsmälleen SaunaOnline.fi:n mukainen hinnoittelu (sis. ALV):
+   Nastolan Aurinkolinna — Saunaosaston varaus (Room4u Oy)
+   Hinnasto (sis. ALV):
    - Su–To: 08–16 min 2 h 100 €, 16–24 min 2 h 150 €, lisätunnit 50 €/h (max 400 €/450 €, koko pv 800 €)
    - Pe–La: 08–16 min 4 h 200 €, 16–24 min 4 h 300 €, lisätunnit 50 €/h (max 400 €/500 €, koko pv 800 €)
    - Lisäpalvelut: Poreallas 150,00 €, Pyyhevuokra 4,99 €/kpl
@@ -105,7 +105,7 @@
     return `${y}-${m}-${day}`;
   }
 
-  // SaunaOnlinessa perjantai (5) ja lauantai (6) ovat viikonloppuhinnoiteltuja (min 4 h),
+  // Perjantai (5) ja lauantai (6) ovat viikonloppuhinnoiteltuja (min 4 h),
   // sunnuntai (0) – torstai (4) ovat arkihinnoiteltuja (min 2 h).
   function isFriSat(d) {
     const dow = d.getDay();
@@ -447,7 +447,7 @@
     const p3 = document.createElement('p');
     p3.className = 'text-muted';
     p3.textContent =
-      `Tuotantoversiossa tämä varauspyyntö lähtee sähköpostilla suoraan Room4u Oy:lle, joka tarkistaa saatavuuden, sulkee ajan SaunaOnlinesta ja lähettää laskun osoitteeseen ${email}. (Esikatselutilassa sähköpostia ei vielä lähetetä.)`;
+      `Tuotantoversiossa tämä varauspyyntö lähtee sähköpostilla suoraan Room4u Oy:lle, joka tarkistaa saatavuuden, vahvistaa varauksen ja lähettää laskun osoitteeseen ${email}. (Esikatselutilassa sähköpostia ei vielä lähetetä.)`;
 
     confirmBody.append(p1, p2, pre, p3);
     confirmDialog.showModal();

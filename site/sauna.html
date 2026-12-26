@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Vuokrattava saunaosasto — Suoravaraus Room4u Oy | Nastolan Aurinkolinna</title>
-  <meta name="description" content="Varaa Nastolan Aurinkolinnan saunaosasto ja oleskelutila suoraan Room4u Oy:ltä. Jopa 12 hengelle, alkaen 100 €, lisäpalveluna poreallas (150 €) ja pyyhkeet (4,99 €/kpl).">
+  <title>Vuokrattava saunaosasto — Room4u Oy | Nastolan Aurinkolinna</title>
+  <meta name="description" content="Varaa Nastolan Aurinkolinnan saunaosasto ja oleskelutila Room4u Oy:ltä. Jopa 12 hengelle, alkaen 100 €, lisäpalveluna poreallas (150 €) ja pyyhkeet (4,99 €/kpl).">
   <link rel="icon" type="image/png" href="./images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css?v=6">
-  <script src="./js/main.js?v=6" defer></script>
-  <script src="./js/sauna-booking.js?v=6" defer></script>
+  <script src="./js/main.js?v=7" defer></script>
+  <script src="./js/sauna-booking.js?v=7" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Siirry pääsisältöön</a>
@@ -98,14 +98,14 @@
         <div class="hero__scrim" aria-hidden="true"></div>
       </div>
       <div class="container hero__content">
-        <span class="eyebrow hero__eyebrow">Room4u Oy · Suoravaraus Aurinkolinnasta</span>
+        <span class="eyebrow hero__eyebrow">Room4u Oy · Vuokrattava saunaosasto</span>
         <h1 id="page-heading" tabindex="-1">Aurinkolinnan saunaosasto</h1>
         <p class="hero__lead">
           Rentoa tunnelmaa ja omaa rauhaa jopa 12 hengen seurueelle satavuotiaan jugendlinnan kivijalassa.
-          Varaa suoraan meiltä alkaen 100 € — omat ruoat ja juomat sallittu, lisäpalveluna poreallas.
+          Varaa alkaen 100 € — omat ruoat ja juomat sallittu, lisäpalveluna poreallas.
         </p>
         <div class="btn-group">
-          <a href="#varaa-sauna" class="btn btn--gold">Varaa suoraan tästä</a>
+          <a href="#varaa-sauna" class="btn btn--gold">Varaa saunaosasto</a>
           <a href="#saunakuvat" class="btn btn--outline-light">Katso kuvat tiloista</a>
         </div>
       </div>
@@ -134,7 +134,7 @@
       </div>
     </section>
 
-    <!-- REAL SAUNA PHOTO GALLERY (8 PHOTOS FROM SAUNAONLINE) -->
+    <!-- SAUNA PHOTO GALLERY -->
     <section class="section" id="saunakuvat">
       <div class="container">
         <div class="section-header">
@@ -205,15 +205,15 @@
       </div>
     </section>
 
-    <!-- DIRECT BOOKING APP (SAUNAONLINE-EQUIVALENT PRICING) -->
+    <!-- SAUNA BOOKING APP -->
     <section class="section section--stone" id="varaa-sauna">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Suoravaraus · Room4u Oy</span>
+          <span class="eyebrow">Varaus · Room4u Oy</span>
           <h2>Valitse aika ja lähetä varauspyyntö</h2>
           <p class="lead">
-            Samat selkeät hinnat kuin SaunaOnlinessa — suoraan meiltä varattuna vahvistamme varauksesi sähköpostitse
-            ja lähetämme laskun (ilman välityspalkkioita).
+            Valitse sopiva päivä, kellonaika ja lisäpalvelut — näet kokonaishinnan heti. Tarkistamme saatavuuden,
+            vahvistamme varauksesi sähköpostitse ja lähetämme laskun.
           </p>
         </div>
 
@@ -280,7 +280,7 @@
                 <span class="cal-legend__item"><span class="cal-swatch cal-swatch--free"></span> Su–To (alk. 100 €, min. 2 h)</span>
                 <span class="cal-legend__item"><span class="cal-swatch cal-swatch--weekend"></span> Pe–La (alk. 200 €, min. 4 h)</span>
                 <span class="cal-legend__item"><span class="cal-swatch cal-swatch--selected"></span> Valittu päivä</span>
-                <span class="cal-legend__item"><span class="cal-swatch cal-swatch--booked"></span> Varattu (demo)</span>
+                <span class="cal-legend__item"><span class="cal-swatch cal-swatch--booked"></span> Varattu (esimerkki)</span>
               </div>
 
               <p id="selected-day-info" class="mt-2 text-muted" aria-live="polite"></p>
@@ -359,7 +359,7 @@
                 <h3>Varaajan &amp; laskutuksen tiedot</h3>
               </div>
 
-              <form id="sauna-direct-form" action="#varaa-sauna" method="POST" aria-label="Saunaosaston suoravaraus" data-validate-aria novalidate>
+              <form id="sauna-direct-form" action="#varaa-sauna" method="POST" aria-label="Saunaosaston varauspyyntö" data-validate-aria novalidate>
                 <div class="form-grid">
                   <div class="field">
                     <label for="sauna-name">Nimi / Yritys <span aria-hidden="true">*</span></label>
@@ -427,14 +427,9 @@
               </div>
 
               <div class="direct-perk">
-                <strong>Näin suoravaraus toimii:</strong> Lähetä varauspyyntö suoraan Room4u Oy:lle. Tarkistamme
-                saatavuuden, suljemme ajan SaunaOnlinesta, vahvistamme varauksesi ja lähetämme laskun sähköpostitse.
+                <strong>Näin varaus toimii:</strong> Lähetä varauspyyntö tästä lomakkeesta. Room4u Oy tarkistaa
+                saatavuuden, vahvistaa varauksesi ja lähettää saapumisohjeet sekä laskun sähköpostitse.
               </div>
-
-              <p class="summary-alt-link">
-                Vaihtoehtoinen varauskanava: voit tarkistaa reaaliaikaiset vapaat ajat tai varata myös
-                <a href="https://www.saunaonline.fi/saunatilat/saunatilat-nastola-aurinkolinna" target="_blank" rel="noopener">SaunaOnline.fi-palvelussa</a>.
-              </p>
             </div>
           </aside>
         </div>
@@ -521,8 +516,8 @@
               <h3>Tilojen luovutus &amp; arjen saunavuorot</h3>
               <p>
                 Tilat tulee siistiä käytön jälkeen ja jättää samaan kuntoon kuin ne olivat saapuessa.
-                *(Huom: taloyhtiön asukkaiden 4 €/kerta arkisauna varataan erikseen osoitteessa
-                <a href="https://linna.folla.fi/" target="_blank" rel="noopener">linna.folla.fi</a>.)*
+                <em>(Huom: taloyhtiön asukkaiden 4 €/kerta arkisauna varataan erikseen osoitteessa
+                <a href="https://linna.folla.fi/" target="_blank" rel="noopener">linna.folla.fi</a>.)</em>
               </p>
             </div>
           </article>
