@@ -4,20 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Vuokrattava saunaosasto — Room4u Oy | Nastolan Aurinkolinna</title>
-  <meta name="description" content="Room4u Oy:n vuokrattava saunaosasto ja oleskelutila Nastolan Aurinkolinnassa jopa 12 hengelle. Ihanteellinen saunailtoihin, tiimipäiviin, kokouksiin ja juhliin. Lisäpalveluna poreallas.">
+  <title>Vuokrattava saunaosasto — Suoravaraus Room4u Oy | Nastolan Aurinkolinna</title>
+  <meta name="description" content="Varaa Nastolan Aurinkolinnan saunaosasto ja oleskelutila suoraan Room4u Oy:ltä ilman välityspalkkioita. Jopa 12 hengelle, alkaen 99 €, lisäpalveluna poreallas ja pyyhkeet.">
   <link rel="icon" type="image/png" href="./images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=2">
-  <script src="./js/main.js?v=2" defer></script>
+  <link rel="stylesheet" href="./css/styles.css?v=3">
+  <script src="./js/main.js?v=3" defer></script>
+  <script src="./js/sauna-booking.js?v=3" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Siirry pääsisältöön</a>
 
   <div class="preview-ribbon" role="note">
-    <strong>Esikatseluversio:</strong> Uudistettu <code>nastolanaurinkolinna.fi/sauna</code> — Room4u Oy:n saunaosaston esittelysivu.
+    <strong>Esikatseluversio:</strong> Uudistettu <code>nastolanaurinkolinna.fi/sauna</code> — Suoravarausjärjestelmän prototyyppi.
   </div>
 
   <header class="site-header">
@@ -41,7 +42,7 @@
       </nav>
 
       <div class="header-actions">
-        <a href="#varaustiedustelu" class="btn btn--gold btn--sm header-cta">Pyydä tarjous</a>
+        <a href="#varaa-sauna" class="btn btn--gold btn--sm header-cta">Varaa sauna</a>
         <button id="drawer-open" type="button" class="menu-trigger" aria-expanded="false" aria-controls="nav-drawer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -94,15 +95,15 @@
         <div class="hero__scrim" aria-hidden="true"></div>
       </div>
       <div class="container hero__content">
-        <span class="eyebrow hero__eyebrow">Room4u Oy · Tilaussauna &amp; Oleskelutila</span>
+        <span class="eyebrow hero__eyebrow">Room4u Oy · Suoravaraus ilman välityspalkkioita</span>
         <h1 id="page-heading" tabindex="-1">Aurinkolinnan saunaosasto</h1>
         <p class="hero__lead">
-          Tunnelmallinen ja yksityinen sauna- sekä oleskelutilakokonaisuus historiallisen jugendlinnan suojissa.
-          Täydellinen paikka saunailtoihin, tiimipäiviin, syntymäpäiville ja rentoihin kokouksiin jopa 12 hengelle.
+          Tunnelmallinen ja yksityinen sauna- sekä oleskelutila historiallisen jugendlinnan suojissa jopa 12 hengelle.
+          Varaa aika suoraan meiltä alkaen 99 € — omat ruoat ja juomat sallittu, lisäpalveluna poreallas.
         </p>
         <div class="btn-group">
-          <a href="#varaustiedustelu" class="btn btn--gold">Tee varaustiedustelu</a>
-          <a href="#varustelu" class="btn btn--outline-light">Katso varustelu</a>
+          <a href="#varaa-sauna" class="btn btn--gold">Varaa suoraan kalenterista</a>
+          <a href="#varustelu" class="btn btn--outline-light">Tilat &amp; saapumisohjeet</a>
         </div>
       </div>
     </section>
@@ -111,22 +112,254 @@
       <div class="container">
         <ul class="heritage-strip__grid">
           <li class="heritage-stat">
+            <span class="heritage-stat__value">Alkaen 99 €</span>
+            <span class="heritage-stat__label">Suoravaraus suoraan Room4u Oy:ltä</span>
+          </li>
+          <li class="heritage-stat">
             <span class="heritage-stat__value">Jopa 12 hlö</span>
-            <span class="heritage-stat__label">Väljä sauna ja viihtyisä oleskelutila</span>
+            <span class="heritage-stat__label">Sauna, pesutilat, oleskelutila &amp; keittiö</span>
           </li>
           <li class="heritage-stat">
             <span class="heritage-stat__value">Klo 08–24</span>
-            <span class="heritage-stat__label">Arkisin min. 2 h · Viikonloppuisin min. 4 h</span>
+            <span class="heritage-stat__label">Arkisin min. 2 h · Pe–Su min. 4 h · Ennakko 24 h</span>
           </li>
           <li class="heritage-stat">
-            <span class="heritage-stat__value">Poreallas</span>
-            <span class="heritage-stat__label">Varattavissa erillisenä lisäpalveluna</span>
-          </li>
-          <li class="heritage-stat">
-            <span class="heritage-stat__value">Omat tarjoilut</span>
-            <span class="heritage-stat__label">Omat ruoat ja juomat sallittu, keittiö &amp; astiat</span>
+            <span class="heritage-stat__value">Omat tarjoilut ok</span>
+            <span class="heritage-stat__label">Omat ruoat &amp; juomat sallittu · Poreallas lisänä</span>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- DIRECT BOOKING APP (SAUNAONLINE-EQUIVALENT) -->
+    <section class="section section--stone" id="varaa-sauna">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Suora varauskalenteri · Room4u Oy</span>
+          <h2>Tarkista vapaa aika ja varaa suoraan</h2>
+          <p class="lead">
+            Valitse päivä, kellonaika ja haluamasi lisäpalvelut — näet kokonaishinnan heti.
+            *(Esikatselussa näytetään esimerkkihintoja ja demovaraustilaa; lopullisessa versiossa kalenteri synkronoidaan SaunaOnlinen / Google-kalenterin kanssa.)*
+          </p>
+        </div>
+
+        <div id="sauna-booking-app" class="booking-layout">
+          <div>
+            <!-- STEP 1: CALENDAR -->
+            <div class="booking-step">
+              <div class="booking-step__head">
+                <span class="booking-step__num">1</span>
+                <h3>Valitse päivä</h3>
+              </div>
+
+              <div class="cal-header">
+                <button type="button" id="cal-prev" class="cal-nav-btn" aria-label="Edellinen kuukausi">&lsaquo;</button>
+                <span id="cal-month-label" class="cal-month-label" aria-live="polite"></span>
+                <button type="button" id="cal-next" class="cal-nav-btn" aria-label="Seuraava kuukausi">&rsaquo;</button>
+              </div>
+
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Ma</span>
+                <span>Ti</span>
+                <span>Ke</span>
+                <span>To</span>
+                <span>Pe</span>
+                <span>La</span>
+                <span>Su</span>
+              </div>
+
+              <div id="cal-days" class="cal-days" role="group" aria-label="Valitse varauspäivä"></div>
+
+              <div class="cal-legend">
+                <span class="cal-legend__item"><span class="cal-swatch cal-swatch--free"></span> Vapaa arki (min. 2 h)</span>
+                <span class="cal-legend__item"><span class="cal-swatch cal-swatch--weekend"></span> Vapaa pe–su (min. 4 h)</span>
+                <span class="cal-legend__item"><span class="cal-swatch cal-swatch--selected"></span> Valittu päivä</span>
+                <span class="cal-legend__item"><span class="cal-swatch cal-swatch--booked"></span> Varattu (demo)</span>
+              </div>
+
+              <p id="selected-day-info" class="mt-2 text-muted" aria-live="polite"></p>
+            </div>
+
+            <!-- STEP 2: TIME & GUESTS -->
+            <div class="booking-step">
+              <div class="booking-step__head">
+                <span class="booking-step__num">2</span>
+                <h3>Valitse kellonaika, kesto ja henkilömäärä</h3>
+              </div>
+
+              <div class="booking-row">
+                <div class="field">
+                  <label for="booking-start">Alkamisaika</label>
+                  <select id="booking-start" name="alkamisaika" required></select>
+                </div>
+
+                <div class="field">
+                  <label for="booking-duration">Varauksen kesto</label>
+                  <select id="booking-duration" name="kesto" required></select>
+                </div>
+
+                <div class="field">
+                  <label for="booking-guests">Henkilömäärä (max 12)</label>
+                  <select id="booking-guests" name="henkilomaara" required>
+                    <option value="2">2 henkilöä</option>
+                    <option value="4">4 henkilöä</option>
+                    <option value="6" selected>6 henkilöä</option>
+                    <option value="8">8 henkilöä</option>
+                    <option value="10">10 henkilöä</option>
+                    <option value="12">12 henkilöä</option>
+                  </select>
+                </div>
+              </div>
+              <p class="text-muted mt-1"><small>Saunaosasto on käytettävissä päivittäin klo 08.00–24.00. Ennakkovaraus vähintään 24 h ennen tilaisuutta.</small></p>
+            </div>
+
+            <!-- STEP 3: ADD-ONS -->
+            <div class="booking-step">
+              <div class="booking-step__head">
+                <span class="booking-step__num">3</span>
+                <h3>Valitse lisäpalvelut</h3>
+              </div>
+
+              <div class="addon-list">
+                <div class="addon-item">
+                  <div class="addon-item__info">
+                    <span class="addon-item__title">Poreallas lämmitettynä</span>
+                    <span class="addon-item__desc">Tuo lisärentoutusta saunailtaan — lämmitettynä valmiiksi saapumiseenne.</span>
+                  </div>
+                  <label class="addon-toggle">
+                    <input type="checkbox" id="addon-jacuzzi" name="poreallas" value="Kyllä">
+                    <span class="addon-item__price">+ 80 €</span>
+                  </label>
+                </div>
+
+                <div class="addon-item">
+                  <div class="addon-item__info">
+                    <span class="addon-item__title">Pyyhevuokra</span>
+                    <span class="addon-item__desc">Voit tuoda omat pyyhkeet maksutta tai vuokrata puhtaat pyyhkeet tilalta (5 €/kpl).</span>
+                  </div>
+                  <div class="qty-stepper" aria-label="Vuokrattavien pyyhkeiden määrä">
+                    <button type="button" id="towel-minus" class="qty-stepper__btn" aria-label="Vähennä pyyhkeitä">&minus;</button>
+                    <span id="towel-val" class="qty-stepper__val" aria-live="polite">0</span>
+                    <button type="button" id="towel-plus" class="qty-stepper__btn" aria-label="Lisää pyyhkeitä">+</button>
+                  </div>
+                </div>
+
+                <div class="addon-item">
+                  <div class="addon-item__info">
+                    <span class="addon-item__title">Muutos- ja peruutusturva</span>
+                    <span id="addon-flex-note" class="addon-item__desc">Saatavilla kun varaukseen on vähintään 21 vrk.</span>
+                  </div>
+                  <label class="addon-toggle">
+                    <input type="checkbox" id="addon-flex" name="peruutusturva" value="Kyllä">
+                    <span class="addon-item__price">+ 25 €</span>
+                  </label>
+                </div>
+
+                <div class="addon-item">
+                  <div class="addon-item__info">
+                    <span class="addon-item__title">Yhdistä 150″ Mediahuone (elokuvateatteri)</span>
+                    <span class="addon-item__desc">4K-videotykki, 5.1-äänentoisto ja säkkituolit samassa kellarikerroksessa.</span>
+                  </div>
+                  <label class="addon-toggle">
+                    <input type="checkbox" id="addon-media" name="mediahuone" value="Kyllä">
+                    <span class="addon-item__price">+ 60 €</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: BOOKER DETAILS -->
+            <div class="booking-step">
+              <div class="booking-step__head">
+                <span class="booking-step__num">4</span>
+                <h3>Varaajan tiedot &amp; vahvistus</h3>
+              </div>
+
+              <form id="sauna-direct-form" action="#varaa-sauna" method="POST" aria-label="Saunaosaston suoravaraus" data-validate-aria novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="sauna-name">Nimi / Yritys <span aria-hidden="true">*</span></label>
+                    <input type="text" id="sauna-name" name="nimi" required autocomplete="name" enterkeyhint="next" data-error="sauna-name-err">
+                    <div id="sauna-name-err" class="error-msg">Virhe: Kirjoita nimesi tai yrityksen nimi.</div>
+                  </div>
+
+                  <div class="booking-row">
+                    <div class="field">
+                      <label for="sauna-email">Sähköpostiosoite <span aria-hidden="true">*</span></label>
+                      <span id="sauna-email-hint" class="field__hint">Vahvistus ja saapumisohjeet lähetetään tänne</span>
+                      <input type="email" id="sauna-email" name="sahkoposti" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="sauna-email-hint" data-error="sauna-email-err">
+                      <div id="sauna-email-err" class="error-msg">Virhe: Anna voimassa oleva sähköpostiosoite.</div>
+                    </div>
+
+                    <div class="field">
+                      <label for="sauna-phone">Puhelinnumero <span aria-hidden="true">*</span></label>
+                      <span id="sauna-phone-hint" class="field__hint">Ovikoodia ja yhteydenottoa varten</span>
+                      <input type="tel" id="sauna-phone" name="puhelin" required autocomplete="tel" enterkeyhint="next" aria-describedby="sauna-phone-hint" data-error="sauna-phone-err">
+                      <div id="sauna-phone-err" class="error-msg">Virhe: Anna puhelinnumerosi.</div>
+                    </div>
+                  </div>
+
+                  <fieldset class="radio-group">
+                    <legend>Toivottu maksutapa</legend>
+                    <div class="radio-option">
+                      <input type="radio" id="pay-online" name="maksutapa" value="Verkkomaksu (kortti / MobilePay / verkkopankki)" checked>
+                      <label for="pay-online">Verkkomaksu (kortti, MobilePay tai verkkopankki)</label>
+                    </div>
+                    <div class="radio-option">
+                      <input type="radio" id="pay-invoice" name="maksutapa" value="Lasku / MobilePay (Room4u Oy)">
+                      <label for="pay-invoice">Lasku (yrityksille) tai MobilePay-maksupyyntö (Room4u Oy)</label>
+                    </div>
+                  </fieldset>
+
+                  <div class="field">
+                    <label for="sauna-notes">Lisätiedot / tilaisuuden luonne (valinnainen)</label>
+                    <textarea id="sauna-notes" name="lisatiedot" enterkeyhint="done"></textarea>
+                  </div>
+
+                  <div class="radio-option">
+                    <input type="checkbox" id="sauna-terms" name="ehdot" required>
+                    <label for="sauna-terms">
+                      Hyväksyn varaus- ja siisteysehdot: tilat siistitään samaan kuntoon käytön jälkeen, ja perusvaraus on sitova ilman peruutusturvaa. <span aria-hidden="true">*</span>
+                    </label>
+                  </div>
+
+                  <div>
+                    <button type="submit" class="btn btn--gold">Vahvista suoravaraus (esikatselu)</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- STICKY LIVE SUMMARY -->
+          <aside class="booking-summary-wrap" aria-label="Varauksen hintayhteenveto">
+            <div class="booking-summary">
+              <h3>Varauksen yhteenveto</h3>
+              <div class="summary-meta">
+                <div>Päivä: <strong id="summary-date">—</strong></div>
+                <div>Aika: <strong id="summary-time">—</strong></div>
+                <div>Seurue: <strong id="summary-guests">—</strong></div>
+              </div>
+
+              <ul id="summary-lines" class="summary-lines"></ul>
+
+              <div class="summary-total">
+                <span class="summary-total__label">Arvio yhteensä (sis. ALV)</span>
+                <span id="summary-total" class="summary-total__val">—</span>
+              </div>
+
+              <div class="direct-perk">
+                <strong>Suoravarauksen etu:</strong> Varaamalla suoraan Aurinkolinnan omalta sivulta asioit suoraan
+                tilan ylläpitäjän (Room4u Oy) kanssa ilman ulkopuolisen varausalustan välityspalkkioita.
+              </div>
+
+              <p class="summary-alt-link">
+                Vaihtoehtoinen varauskanava: kohde on varattavissa myös
+                <a href="https://www.saunaonline.fi/saunatilat/saunatilat-nastola-aurinkolinna" target="_blank" rel="noopener">SaunaOnline.fi-palvelussa</a>.
+              </p>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -136,7 +369,7 @@
         <div class="split">
           <div>
             <span class="eyebrow">Tilat &amp; varustelu</span>
-            <h2>Kaikki onnistuneeseen iltaan tai tiimipäivään</h2>
+            <h2>Kaikki onnistuneeseen saunailtaan tai tiimipäivään</h2>
             <p class="lead">
               Saunaosasto yhdistää satavuotiaan kivilinnan ainutlaatuisen tunnelman ja modernin mukavuuden.
               Tilassa onnistuvat vaivattomasti niin yritysten kokoukset kuin ystäväporukoiden illanvietot.
@@ -144,23 +377,19 @@
             <ul class="feature-cards">
               <li class="feature-card">
                 <h3 class="feature-card__title">Tilava sauna sekä suihku- ja WC-tilat</h3>
-                <p class="feature-card__text">Nautinnolliset löylyt ja siistit pesutilat isommallekin porukalle.</p>
+                <p class="feature-card__text">Nautinnolliset löylyt ja siistit pesutilat jopa 12 hengen porukalle.</p>
               </li>
               <li class="feature-card">
                 <h3 class="feature-card__title">Viihtyisä oleskelu- ja kokoustila</h3>
-                <p class="feature-card__text">TV esityksiin tai urheilun katseluun, nopea WiFi ja Bluetooth-äänentoisto.</p>
+                <p class="feature-card__text">TV esityksiin tai urheilun katseluun, nopea WiFi sekä Bluetooth-äänentoisto saunassa ja oleskelutilassa.</p>
               </li>
               <li class="feature-card">
                 <h3 class="feature-card__title">Pieni keittiö &amp; astiasto</h3>
-                <p class="feature-card__text">Kylmäsäilytys ja astiat valmiina — voit tuoda omat ruoat ja juomat tai tilata pitopalvelun.</p>
+                <p class="feature-card__text">Kylmäsäilytys ja astiat valmiina — omat ruoat ja juomat ovat täysin sallittuja.</p>
               </li>
               <li class="feature-card">
-                <h3 class="feature-card__title">Poreallas lisäpalveluna</h3>
-                <p class="feature-card__text">Viimeistele rentoutuminen varaamalla poreallas osaksi iltaa.</p>
-              </li>
-              <li class="feature-card">
-                <h3 class="feature-card__title">Helppo saapua</h3>
-                <p class="feature-card__text">Aurinkolantie 5, 15560 Nastola — maksuton pysäköinti pihapiirissä ja vain 15 min Lahdesta.</p>
+                <h3 class="feature-card__title">Poreallas &amp; pyyhkeet lisäpalveluina</h3>
+                <p class="feature-card__text">Varaa poreallas lämmitettynä tai vuokraa pyyhkeet suoraan varauskalenterista.</p>
               </li>
             </ul>
           </div>
@@ -171,45 +400,51 @@
                  loading="lazy"
                  width="1200"
                  height="800">
-            <figcaption>Esikatselun havainnekuva — korvaa Room4u Oy:n oikeilla sauna- ja poreallaskuvilla ennen julkaisua.</figcaption>
+            <figcaption>Esikatselun havainnekuva — korvataan Room4u Oy:n oikeilla sauna- ja poreallaskuvilla ennen julkaisua.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- OCCASIONS + RESIDENT CLARIFICATION -->
+    <!-- ARRIVAL & RULES (FROM SAUNAONLINE) -->
     <section class="section">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Monikäyttöinen tila</span>
-          <h2>Kenelle saunaosasto sopii?</h2>
+          <span class="eyebrow">Saapuminen &amp; käytännön ohjeet</span>
+          <h2>Helppo saapua — selkeät pelisäännöt</h2>
         </div>
 
         <div class="cards-grid">
           <article class="card">
             <div class="card__body">
-              <span class="badge badge--light-gold">Yritykset &amp; tiimit</span>
-              <h3>Kokoukset ja tiimipäivät</h3>
-              <p>Rauhallinen ja inspiroiva ympäristö poissa toimistolta. TV, WiFi ja oleskelutila tukevat työskentelyä, ja päivän päätteeksi lämmitetään sauna.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__body">
-              <span class="badge badge--light-gold">Juhlat &amp; illanvietot</span>
-              <h3>Syntymäpäivät, polttarit &amp; saunaillat</h3>
-              <p>Oma yksityinen tila jopa 12 hengelle klo 24 saakka. Omat juomat ja ruoat ovat sallittuja, ja poreallas tuo iltaan ripauksen luksusta.</p>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="card__body">
-              <span class="badge">Aurinkolinnan asukkaat</span>
-              <h3>Etu asukkaille &amp; arjen saunavuorot</h3>
+              <span class="badge badge--light-gold">Autolla saapuvat</span>
+              <h3>Pysäköinti Hoitopolun kautta</h3>
               <p>
-                Tämä tilaussaunaosasto vuokrataan <strong>Room4u Oy:n</strong> kautta.
-                Taloyhtiön oman arkisaunan vuorot (4 €/kerta) varataan tuttuun tapaan osoitteesta
-                <a href="https://linna.folla.fi/" target="_blank" rel="noopener">linna.folla.fi</a>.
+                Pysäköintiä varten aja Aurinkolinnalle <strong>Hoitopolun kautta</strong> suoraan pysäköintialueelle.
+                Lahden keskustasta matka kestää alle 15 minuuttia.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__body">
+              <span class="badge badge--light-gold">Taksilla tai kyydillä</span>
+              <h3>Sisäänkäynti takapihan puolelta</h3>
+              <p>
+                Jää pois osoitteessa <strong>Aurinkolantie 5, 15560 Nastola</strong>. Kulje rakennuksen oikeaa
+                reunustaa takapihan puolelle, jossa saunatilojen oma sisäänkäynti sijaitsee.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__body">
+              <span class="badge">Siisteys &amp; asukkaiden sauna</span>
+              <h3>Tilojen luovutus &amp; arjen saunavuorot</h3>
+              <p>
+                Vuokratilat tulee siistiä käytön jälkeen samaan kuntoon kuin ne olivat saapuessa.
+                *(Huom: taloyhtiön asukkaiden 4 €/kerta arkisauna varataan erikseen osoitteessa
+                <a href="https://linna.folla.fi/" target="_blank" rel="noopener">linna.folla.fi</a>.)*
               </p>
             </div>
           </article>
@@ -221,112 +456,60 @@
     <section class="section section--stone">
       <div class="container container--narrow">
         <div class="section-header">
-          <span class="eyebrow">Käytännön tiedot</span>
-          <h2>Usein kysyttyä saunaosaston vuokrauksesta</h2>
+          <span class="eyebrow">Usein kysyttyä</span>
+          <h2>Kysymyksiä saunaosaston varaamisesta</h2>
         </div>
 
         <div class="accordion">
           <details>
-            <summary>Mihin kellonaikoihin tilaa voi vuokrata?</summary>
+            <summary>Mihin kellonaikoihin ja kuinka lyhyellä varoitusajalla voin varata?</summary>
             <div class="accordion__panel">
-              <p>Saunaosasto on vuokrattavissa päivittäin klo 8.00–24.00 välisenä aikana. Arkisin minimivaraus on tyypillisesti 2 tuntia ja viikonloppuisin 4 tuntia.</p>
+              <p>Saunaosasto on vuokrattavissa päivittäin klo 8.00–24.00. Arkisin (ma–to) minimivaraus on 2 tuntia ja viikonloppuisin (pe–su) 4 tuntia. Varaus tulee tehdä viimeistään 24 tuntia ennen tilaisuuden alkua.</p>
             </div>
           </details>
           <details>
             <summary>Saako tilaan tuoda omia ruokia ja juomia?</summary>
             <div class="accordion__panel">
-              <p>Kyllä! Omat ruoat ja juomat ovat täysin sallittuja. Tiloista löytyy pieni keittiö tarjoilujen säilytykseen sekä perusastiasto.</p>
+              <p>Kyllä! Omat ruoat ja juomat ovat täysin sallittuja. Tiloista löytyy pieni keittiö tarjoilujen säilytykseen sekä valmiit astiat.</p>
             </div>
           </details>
           <details>
-            <summary>Miten poreallas varataan mukaan?</summary>
+            <summary>Miten peruutus- ja muutosehdot toimivat?</summary>
             <div class="accordion__panel">
-              <p>Poreallas on varattavissa lisäpalveluna varauksen yhteydessä. Mainitse poreallastoive alla olevassa tiedustelulomakkeessa, niin varmistamme sen lämmityksen valmiiksi saapumiseenne mennessä.</p>
+              <p>Perusvaraus on sitova, mikä mahdollistaa edullisemman hinnan. Jos varaat yli 3 viikkoa etukäteen ja haluat joustavuutta, voit valita varauskalenterista lisäpalveluna muutos- ja peruutusturvan.</p>
             </div>
           </details>
           <details>
-            <summary>Voiko tilan yhdistää mediahuoneen tai majoituksen kanssa?</summary>
+            <summary>Tarvitseeko minun ottaa omat pyyhkeet mukaan?</summary>
             <div class="accordion__panel">
-              <p>Aurinkolinnasta löytyy myös erikseen vuokrattava 150″ valkokankaalla varustettu mediahuone sekä kahden hengen vierasyksiö. Kysy yhdistelmämahdollisuudesta tiedustelun yhteydessä!</p>
+              <p>Voit tuoda omat pyyhkeet mukanasi maksutta tai valita varauksen yhteydessä puhtaiden pyyhkeiden vuokrauksen haluamallesi kappalemäärälle.</p>
             </div>
           </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- BOOKING INQUIRY FORM -->
-    <section class="section" id="varaustiedustelu">
-      <div class="container container--narrow">
-        <div class="form-card">
-          <span class="eyebrow">Room4u Oy · Varaus &amp; tarjouspyyntö</span>
-          <h2 id="sauna-form-title">Tiedustele saunaosaston saatavuutta</h2>
-          <p class="text-muted">Kerro toivomasi ajankohta ja henkilömäärä — Room4u Oy vahvistaa saatavuuden ja hinnan nopeasti.</p>
-
-          <form action="#varaustiedustelu" method="POST" aria-labelledby="sauna-form-title" data-inquiry-form novalidate>
-            <input type="hidden" name="aihe" value="Saunaosaston varaustiedustelu (Room4u Oy)">
-            <div class="form-grid">
-              <div class="field">
-                <label for="sauna-name">Nimi / Yritys <span aria-hidden="true">*</span></label>
-                <input type="text" id="sauna-name" name="nimi" required autocomplete="name" enterkeyhint="next" data-error="sauna-name-err">
-                <div id="sauna-name-err" class="error-msg">Virhe: Kirjoita nimesi tai yrityksen nimi.</div>
-              </div>
-
-              <div class="field">
-                <label for="sauna-email">Sähköpostiosoite <span aria-hidden="true">*</span></label>
-                <span id="sauna-email-hint" class="field__hint">Muoto: etunimi.sukunimi@esimerkki.fi</span>
-                <input type="email" id="sauna-email" name="sahkoposti" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="sauna-email-hint" data-error="sauna-email-err">
-                <div id="sauna-email-err" class="error-msg">Virhe: Anna voimassa oleva sähköpostiosoite.</div>
-              </div>
-
-              <div class="field">
-                <label for="sauna-phone">Puhelinnumero <span aria-hidden="true">*</span></label>
-                <input type="tel" id="sauna-phone" name="puhelin" required autocomplete="tel" enterkeyhint="next" data-error="sauna-phone-err">
-                <div id="sauna-phone-err" class="error-msg">Virhe: Anna puhelinnumerosi yhteydenottoa varten.</div>
-              </div>
-
-              <div class="field">
-                <label for="sauna-date">Toivottu päivämäärä ja kellonaika</label>
-                <span id="sauna-date-hint" class="field__hint">Esim. lauantai 14.3. klo 17–22</span>
-                <input type="text" id="sauna-date" name="ajankohta" aria-describedby="sauna-date-hint" enterkeyhint="next">
-              </div>
-
-              <fieldset class="radio-group">
-                <legend>Lisäpalvelut</legend>
-                <div class="radio-option">
-                  <input type="checkbox" id="sauna-jacuzzi" name="poreallas" value="Kyllä">
-                  <label for="sauna-jacuzzi">Haluan tarjouksen myös porealtaasta</label>
-                </div>
-                <div class="radio-option">
-                  <input type="checkbox" id="sauna-media" name="mediahuone" value="Kyllä">
-                  <label for="sauna-media">Olen kiinnostunut myös mediahuoneen yhdistämisestä</label>
-                </div>
-              </fieldset>
-
-              <div class="field">
-                <label for="sauna-msg">Henkilömäärä ja muut toiveet <span aria-hidden="true">*</span></label>
-                <textarea id="sauna-msg" name="viesti" required minlength="10" enterkeyhint="done" data-error="sauna-msg-err"></textarea>
-                <div id="sauna-msg-err" class="error-msg">Virhe: Kerro arvioitu henkilömäärä ja tilaisuuden luonne (vähintään 10 merkkiä).</div>
-              </div>
-
-              <div class="btn-group">
-                <button type="submit" class="btn btn--gold">Lähetä varaustiedustelu</button>
-                <a href="./linnagym.html" class="btn btn--outline">Tutustu myös LinnaGymiin</a>
-              </div>
-
-              <div data-form-status role="status" aria-live="polite" hidden></div>
-            </div>
-          </form>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Confirmation Dialog -->
+  <dialog id="booking-confirm-dialog" class="booking-dialog" aria-labelledby="booking-confirm-title">
+    <div class="booking-dialog__head">
+      <h3 id="booking-confirm-title">Suoravarauksen esikatselu</h3>
+      <button type="button" id="booking-confirm-close" class="Drawer-close" aria-label="Sulje ikkuna">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="booking-confirm-body" class="booking-dialog__body"></div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <img src="./images/logo-tumma.png" alt="Nastolan Aurinkolinna" class="footer-logo" width="108" height="61" loading="lazy">
-          <p class="text-muted">Vuokrattava saunaosasto Nastolan Aurinkolinnassa — tilojen vuokrauksesta vastaa Room4u Oy.</p>
+          <p class="text-muted">Vuokrattava saunaosasto Nastolan Aurinkolinnassa — suoravaraukset ja tilan ylläpito Room4u Oy.</p>
         </div>
         <div>
           <h2>Sivusto</h2>

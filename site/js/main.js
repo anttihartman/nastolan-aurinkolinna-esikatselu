@@ -152,7 +152,7 @@
   /* ------------------------------------------------------------------------
      3. Accessible Form Validation (:user-invalid + aria-invalid sync + fallback)
      ------------------------------------------------------------------------ */
-  const forms = document.querySelectorAll('form[data-inquiry-form]');
+  const forms = document.querySelectorAll('form[data-inquiry-form], form[data-validate-aria]');
   if (forms.length > 0) {
     const announcer = document.createElement('div');
     announcer.setAttribute('aria-live', 'polite');
@@ -282,6 +282,20 @@
         },
         true
       );
+
+      form.addEventListener('change', (e) => {
+        const el = e.target;
+        if (!el.matches?.('input, select, textarea')) return;
+        if (!supportsUserInvalid) {
+          const state = dirtyState.get(el) || { hasInteracted: false, hasBlurred: false };
+          state.hasInteracted = true;
+          dirtyState.set(el, state);
+          if (state.hasBlurred) updateFallback(el);
+        }
+        syncAria(el, true);
+      }, true);
+
+      if (!form.hasAttribute('data-inquiry-form')) return;
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
