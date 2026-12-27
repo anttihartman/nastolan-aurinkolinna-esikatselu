@@ -6,8 +6,8 @@
    - contracts (contractDomain: "sales", frequencyMonths: 1 | 12)
    - netvisor-sign (external signer, signatureType: "strong")
    Hinnasto 1.1.2027 alkaen (sis. ALV 13,5 % liikuntapalvelu / STANDARD_135):
-   - Aurinkolinnan asukas/osakas: 15 €/kk tai 150 €/vuosi (2 kk veloituksetta)
-   - Kruunun alueen asukas:       19 €/kk tai 190 €/vuosi (2 kk veloituksetta)
+   - Aurinkolinnan asukas/osakas: 15 €/kk tai 150 €/vuosi (käytännössä kaksi ilmaista kuukautta vuodessa)
+   - Kruunun alueen asukas:       19 €/kk tai 190 €/vuosi (käytännössä kaksi ilmaista kuukautta vuodessa)
    ========================================================================== */
 
 (() => {
@@ -36,7 +36,7 @@
       annual: {
         frequencyMonths: 12,
         unit: 'vuosi',
-        cycleLabel: 'Vuosilaskutus (12 kk — 2 kk veloituksetta)',
+        cycleLabel: 'Vuosilaskutus (12 kk — käytännössä kaksi ilmaista kuukautta vuodessa)',
         grossCents: 15000,
         netCents: 13216,
         vatCents: 1784,
@@ -59,7 +59,7 @@
       annual: {
         frequencyMonths: 12,
         unit: 'vuosi',
-        cycleLabel: 'Vuosilaskutus (12 kk — 2 kk veloituksetta)',
+        cycleLabel: 'Vuosilaskutus (12 kk — käytännössä kaksi ilmaista kuukautta vuodessa)',
         grossCents: 19000,
         netCents: 16740,
         vatCents: 2260,
