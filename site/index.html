@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=7">
+  <link rel="stylesheet" href="./css/styles.css?v=8">
   <script src="./js/main.js?v=7" defer></script>
 </head>
 <body>
@@ -79,7 +79,7 @@
         </ul>
         <div class="Drawer-foot">
           <p>Aurinkolantie 5, 15560 Nastola</p>
-          <p><a href="mailto:info@nastolanaurinkolinna.fi">info@nastolanaurinkolinna.fi</a></p>
+          <p><a href="mailto:elviira@hartmanfortress.fi">elviira@hartmanfortress.fi</a></p>
         </div>
       </nav>
     </div>
@@ -115,81 +115,40 @@
       </div>
     </section>
 
-    <!-- HERITAGE & AWARDS STRIP -->
-    <section class="heritage-strip" aria-label="Palkinnot ja merkkipaalut">
+    <!-- QUICK ACCESS STRIP (SERVICES & STORY) -->
+    <nav class="quick-strip" aria-label="Pikalinkit linnan palveluihin ja tarinaan">
       <div class="container">
-        <ul class="heritage-strip__grid">
-          <li class="heritage-stat">
-            <span class="heritage-stat__value">100+ vuotta historiaa</span>
-            <span class="heritage-stat__label">Wäinö G. Palmqvistin jugendlinna (1924), SR-1 suojeltu</span>
+        <ul class="quick-strip__grid">
+          <li>
+            <a href="./linnagym.html" class="quick-card">
+              <span class="quick-card__title">LinnaGym</span>
+              <span class="quick-card__meta">Kuntosali 07–23 · kuukausi- tai vuosijäsenyys</span>
+            </a>
           </li>
-          <li class="heritage-stat">
-            <span class="heritage-stat__value">Suomen kaunein</span>
-            <span class="heritage-stat__label">Suomen kaunein asuinrakennus — Ilta-Sanomat 2019</span>
+          <li>
+            <a href="./sauna.html#varaa-sauna" class="quick-card">
+              <span class="quick-card__title">Saunaosasto</span>
+              <span class="quick-card__meta">Vuokrattava sauna &amp; poreallas · jopa 12 hlö</span>
+            </a>
           </li>
-          <li class="heritage-stat">
-            <span class="heritage-stat__value">Päijät-Hämeen paras</span>
-            <span class="heritage-stat__label">Vuoden taloyhtiö — Kiinteistöliitto 2022</span>
+          <li>
+            <a href="https://varaa.timma.fi/hierojaminnahalme" class="quick-card" target="_blank" rel="noopener">
+              <span class="quick-card__title">Hieronta</span>
+              <span class="quick-card__meta">Minna Halme · A 6 · ajanvaraus Timmasta</span>
+            </a>
           </li>
-          <li class="heritage-stat">
-            <span class="heritage-stat__value">Lahden kaunein</span>
-            <span class="heritage-stat__label">Lahden kaunein asuinrakennus — ESS 2016</span>
+          <li>
+            <a href="#tarina" class="quick-card">
+              <span class="quick-card__title">Tarina &amp; tunnustukset</span>
+              <span class="quick-card__meta">100+ vuotta historiaa &amp; Nastola-mitali</span>
+            </a>
           </li>
         </ul>
       </div>
-    </section>
-
-    <!-- TALOYHTIÖ OVERVIEW -->
-    <section class="section" id="taloyhtio">
-      <div class="container">
-        <div class="split">
-          <div>
-            <span class="eyebrow">Taloyhtiö &amp; Yhteisöllisyys</span>
-            <h2>Arvokiinteistö, jossa historia ja moderni arki kohtaavat</h2>
-            <p class="lead">
-              Nastolan Aurinkolinna (Asunto Oy Nastolan Aurinkola) on 30 uniikin kodin muodostama yhteisöllinen
-              taloyhtiö Kruunun alueella, mäntyvaltaisen soraharjun etelärinteellä.
-            </p>
-            <p>
-              Alun perin vuonna 1924 Salpausselän lastenparantolaksi valmistunut kivilinna palautettiin alkuperäiseen
-              loistoonsa vuodesta 2012 alkaen toteutetussa ryhmärakennushankkeessa. Käytävillä historia on läsnä
-              valokuva- ja arkkitehtipiirustusnäyttelynä, kun taas arjesta nautitaan poikkeuksellisen monipuolisissa
-              yhteistiloissa — pihapiirin pergolasta ja pelikentästä aina elokuvahuoneeseen ja omaan mehiläistarhaan saakka.
-            </p>
-            <ul class="feature-cards">
-              <li class="feature-card">
-                <h3 class="feature-card__title">Vahva yhteishenki</h3>
-                <p class="feature-card__text">Yhteiset pihatalkoot, venetsialaiset, elokuvaillat ja aktiivinen naapuriapu.</p>
-              </li>
-              <li class="feature-card">
-                <h3 class="feature-card__title">Arkea helpottavat palvelut</h3>
-                <p class="feature-card__text">Oma Postin Smartpost-automaatti, 12-paikkainen sähköautojen latauskatos, DNA-kuitu ja yhteistulostus.</p>
-              </li>
-              <li class="feature-card">
-                <h3 class="feature-card__title">Luonto suoraan kotiovelta</h3>
-                <p class="feature-card__text">26 kilometrin ulkoilu- ja latuverkosto sekä Liikuntakeskus Pajulahti lähellä.</p>
-              </li>
-            </ul>
-            <div class="btn-group">
-              <a href="./historia.html#yhteistilat" class="btn btn--primary">Tutustu yhteistiloihin</a>
-              <a href="https://linna.folla.fi/" class="btn btn--outline" target="_blank" rel="noopener">Asukkaiden tilavaraus (Folla)</a>
-            </div>
-          </div>
-
-          <figure class="photo-frame">
-            <img src="./images/ilmakuva-kesa.jpg"
-                 alt="Ilmakuva Nastolan Aurinkolinnan kuparinvihreästä katosta, pihapiirin pergolasta ja ympäröivästä mäntymetsästä"
-                 loading="lazy"
-                 width="1200"
-                 height="674">
-            <figcaption>Nastolan Aurinkolinna Salpausselän harjulla — Aurinkolantie 5, 15560 Nastola.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+    </nav>
 
     <!-- ROOM4U SPOTLIGHT 1: LINNAGYM -->
-    <section class="section section--stone" id="linnagym-esittely">
+    <section class="section" id="linnagym-esittely">
       <div class="container">
         <div class="split split--reverse">
           <div>
@@ -197,7 +156,7 @@
             <h2>LinnaGym — monipuolinen kuntosali linnan kellarikerroksessa</h2>
             <p class="lead">
               Room4u Oy:n ylläpitämä <strong>LinnaGym</strong> tarjoaa ammattitason laitekannan rauhallisessa ja
-              valoisassa kellarikerroksen miljöössä. Sali palvelee sekä Aurinkolinnan asukkaita että Kruunun alueen naapureita.
+              valoisassa kellarikerroksen miljöössä Aurinkolinnan ja Kruunun alueen asukkaille.
             </p>
 
             <div class="fact-pills">
@@ -222,13 +181,11 @@
             <p>
               Valitse joustava kuukausijäsenyys tai edullisempi vuosijäsenyys (käytännössä kaksi ilmaista kuukautta vuodessa).
               Hinnat 1.1.2027 alkaen: Aurinkolinnan asukkaat ja osakkaat 15 €/kk tai 150 €/vuosi, Kruunun alueen
-              asukkaat 19 €/kk tai 190 €/vuosi (LinnaGym pidättää oikeuden hinnanmuutoksiin). Salilta löytyvät kattavat
-              kunto- ja aerobiset laitteet (juoksumatto, crosstrainer, soutulaite, kuntopyörä, 2 spinning-pyörää), 16
-              painopakallista lihaskuntolaitetta sekä monipuoliset vapaat painot 1–35 kg.
+              asukkaat 19 €/kk tai 190 €/vuosi. LinnaGym pidättää oikeuden hinnanmuutoksiin.
             </p>
             <div class="btn-group mt-2">
-              <a href="./linnagym.html" class="btn btn--primary">Lue lisää LinnaGymistä &amp; laitteista</a>
-              <a href="./linnagym.html#liity" class="btn btn--outline">Täytä asiakashakemus</a>
+              <a href="./linnagym.html#liity" class="btn btn--primary">Täytä asiakashakemus</a>
+              <a href="./linnagym.html#laitteet" class="btn btn--outline">Katso laitteet &amp; lisätiedot</a>
             </div>
           </div>
 
@@ -291,8 +248,8 @@
             </ul>
 
             <div class="btn-group">
-              <a href="./sauna.html#varaa-sauna" class="btn btn--gold">Varaa suoraan kalenterista</a>
-              <a href="./sauna.html" class="btn btn--outline-light">Tutustu saunaosastoon</a>
+              <a href="./sauna.html#varaa-sauna" class="btn btn--gold">Varaa saunaosasto</a>
+              <a href="./sauna.html" class="btn btn--outline-light">Katso kuvat &amp; hinnasto</a>
             </div>
           </div>
 
@@ -387,8 +344,56 @@
       </div>
     </section>
 
-    <!-- HISTORY TEASER -->
-    <section class="section section--stone">
+    <!-- TALOYHTIÖ OVERVIEW -->
+    <section class="section section--stone" id="taloyhtio">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="eyebrow">Taloyhtiö &amp; Yhteisöllisyys</span>
+            <h2>Arvokiinteistö, jossa historia ja moderni arki kohtaavat</h2>
+            <p class="lead">
+              Nastolan Aurinkolinna (Asunto Oy Nastolan Aurinkola) on 30 uniikin kodin muodostama yhteisöllinen
+              taloyhtiö Kruunun alueella, mäntyvaltaisen soraharjun etelärinteellä.
+            </p>
+            <p>
+              Käytävillä historia on läsnä valokuva- ja arkkitehtipiirustusnäyttelynä, kun taas arjesta nautitaan
+              poikkeuksellisen monipuolisissa yhteistiloissa — pihapiirin pergolasta ja pelikentästä aina
+              elokuvahuoneeseen ja omaan mehiläistarhaan saakka.
+            </p>
+            <ul class="feature-cards">
+              <li class="feature-card">
+                <h3 class="feature-card__title">Vahva yhteishenki</h3>
+                <p class="feature-card__text">Yhteiset pihatalkoot, venetsialaiset, elokuvaillat ja aktiivinen naapuriapu.</p>
+              </li>
+              <li class="feature-card">
+                <h3 class="feature-card__title">Arkea helpottavat palvelut</h3>
+                <p class="feature-card__text">Oma Postin Smartpost-automaatti, 12-paikkainen sähköautojen latauskatos, DNA-kuitu ja yhteistulostus.</p>
+              </li>
+              <li class="feature-card">
+                <h3 class="feature-card__title">Luonto suoraan kotiovelta</h3>
+                <p class="feature-card__text">26 kilometrin ulkoilu- ja latuverkosto sekä Liikuntakeskus Pajulahti lähellä.</p>
+              </li>
+            </ul>
+            <div class="btn-group">
+              <a href="./historia.html#yhteistilat" class="btn btn--primary">Tutustu yhteistiloihin</a>
+              <a href="https://linna.folla.fi/" class="btn btn--outline" target="_blank" rel="noopener">Asukkaiden tilavaraus (Folla)</a>
+            </div>
+          </div>
+
+          <figure class="photo-frame">
+            <img src="./images/ilmakuva-kesa.jpg"
+                 alt="Ilmakuva Nastolan Aurinkolinnan kuparinvihreästä katosta, pihapiirin pergolasta ja ympäröivästä mäntymetsästä"
+                 loading="lazy"
+                 width="1200"
+                 height="674">
+            <figcaption>Nastolan Aurinkolinna Salpausselän harjulla — Aurinkolantie 5, 15560 Nastola.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY & AWARDS SECTION -->
+    <section class="section" id="tarina">
       <div class="container">
         <div class="split">
           <figure class="photo-frame">
@@ -401,16 +406,16 @@
           </figure>
 
           <div>
-            <span class="eyebrow">1921–2026 · Kulttuuriperintö</span>
+            <span class="eyebrow">1921–2026 · Linnan tarina</span>
             <h2>Salpausselän parantolasta palkituksi kotilinnaksi</h2>
             <p class="lead">
               Harvalla suomalaisella asuinrakennuksella on takanaan yhtä värikäs satavuotinen elämä kuin Nastolan Aurinkolinnalla.
             </p>
             <p>
-              Arkkitehti Wäinö Gustaf Palmqvist suunnitteli rakennuksen pengermäisine eteläparvekkeineen keräämään
-              maksimaalisesti auringonvaloa ja harjun raikasta mäntyilmaa. Matka lastenparantolasta sotasairaalaksi,
-              hoitokodiksi, vastaanottokeskukseksi ja lopulta vuonna 2012 alkaneen täydellisen saneerauksen myötä
-              uuteen kukoistukseen on tallennettu myös linnan käytävien pysyvään valokuvanäyttelyyn.
+              Arkkitehti Wäinö Gustaf Palmqvist suunnitteli vuonna 1924 valmistuneen SR-1-suojellun jugendlinnan
+              pengermäisine eteläparvekkeineen keräämään maksimaalisesti auringonvaloa ja harjun mäntyilmaa. Matka
+              lastenparantolasta sotasairaalaksi, hoitokodiksi, vastaanottokeskukseksi ja lopulta vuonna 2012 alkaneen
+              ryhmärakennushankkeen myötä uuteen kukoistukseen on saanut laajaa arvostusta niin paikallisesti kuin valtakunnallisesti.
             </p>
             <div class="btn-group mt-2">
               <a href="./historia.html" class="btn btn--primary">Lue koko satavuotinen tarina</a>
@@ -418,11 +423,45 @@
             </div>
           </div>
         </div>
+
+        <div class="awards-block" aria-labelledby="awards-heading">
+          <div class="awards-block__head">
+            <span class="eyebrow">Tunnustukset &amp; palkinnot</span>
+            <h3 id="awards-heading">Arvostettu kulttuuriteko ja yhteisöllinen taloyhtiö</h3>
+          </div>
+          <ul class="awards-grid">
+            <li class="award-card">
+              <span class="award-card__year">2024 · Nastola-seura ry</span>
+              <h4 class="award-card__title">Nastola-mitali nro 41</h4>
+              <p class="award-card__desc">Myönnetty Asunto Oy Nastolan Aurinkolalle merkittävästä kulttuuriteosta 1920-luvun jugendlinnan pelastamiseksi tuleville sukupolville.</p>
+            </li>
+            <li class="award-card">
+              <span class="award-card__year">2022 · Kiinteistöliitto</span>
+              <h4 class="award-card__title">Päijät-Hämeen paras taloyhtiö</h4>
+              <p class="award-card__desc">Palkittu vahvasta yhteisöllisyydestä, asukaslähtöisistä palveluista ja kiinteistön vaalimisesta.</p>
+            </li>
+            <li class="award-card">
+              <span class="award-card__year">2019 · Ilta-Sanomat</span>
+              <h4 class="award-card__title">Suomen kaunein asuinrakennus</h4>
+              <p class="award-card__desc">Valtakunnallisen yleisöäänestyksen voittaja Suomen kauneimmaksi asuinrakennukseksi.</p>
+            </li>
+            <li class="award-card">
+              <span class="award-card__year">2016 · Etelä-Suomen Sanomat</span>
+              <h4 class="award-card__title">Lahden kaunein asuinrakennus</h4>
+              <p class="award-card__desc">Yleisöäänestyksen voitto historiallisen jugendarkkitehtuurin palauttamisesta uuteen loistoon.</p>
+            </li>
+            <li class="award-card">
+              <span class="award-card__year">Lahden kaupunki</span>
+              <h4 class="award-card__title">Nastola-kunniakirja</h4>
+              <p class="award-card__desc">Tunnustus arvokkaan rakennusperinnön kunnostamisesta ja alueen elinvoimaisuuden vahvistamisesta.</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- CONTACT & INQUIRY -->
-    <section class="section" id="yhteystiedot">
+    <section class="section section--stone" id="yhteystiedot">
       <div class="container">
         <div class="section-header">
           <span class="eyebrow">Yhteystiedot &amp; saapuminen</span>
@@ -444,17 +483,17 @@
                 </dd>
               </div>
               <div>
-                <dt>Taloyhtiön edustaja</dt>
+                <dt>Yhteydenotot (Aurinkolinna &amp; Room4u Oy)</dt>
                 <dd>
-                  Matti Pietilä<br>
-                  Puhelin: <a href="tel:+358505340568">+358 (0)50 534 0568</a><br>
-                  Sähköposti: <a href="mailto:info@nastolanaurinkolinna.fi">info@nastolanaurinkolinna.fi</a>
+                  Sähköposti: <a href="mailto:elviira@hartmanfortress.fi">elviira@hartmanfortress.fi</a><br>
+                  Puhelin: <a href="tel:+358407684033">040 768 4033</a><br>
+                  <small class="text-muted">Taloyhtiö, LinnaGym ja vuokrattava saunaosasto</small>
                 </dd>
               </div>
               <div>
-                <dt>Postiosoite &amp; Y-tunnus</dt>
+                <dt>Taloyhtiön tiedot</dt>
                 <dd>
-                  Suksitie 10, 16300 Orimattila<br>
+                  Asunto Oy Nastolan Aurinkola<br>
                   Y-tunnus: 2493765-8
                 </dd>
               </div>
@@ -579,8 +618,8 @@
           <h2>Yhteystiedot</h2>
           <ul class="footer-links">
             <li>Aurinkolantie 5, 15560 Nastola</li>
-            <li><a href="mailto:info@nastolanaurinkolinna.fi">info@nastolanaurinkolinna.fi</a></li>
-            <li><a href="tel:+358505340568">+358 (0)50 534 0568</a></li>
+            <li><a href="mailto:elviira@hartmanfortress.fi">elviira@hartmanfortress.fi</a></li>
+            <li><a href="tel:+358407684033">040 768 4033</a></li>
             <li>Y-tunnus: 2493765-8</li>
           </ul>
         </div>
