@@ -272,11 +272,13 @@
       idempotencyKey: `linnagym-app:${applicationId}`,
       createdAt: now.toISOString(),
       membership: {
+        billingCycle: cycleKey,
         tier: tierCfg.tier,
         tierLabel: tierCfg.tierLabel,
-        billingCycle: cycleKey,
         apartment,
-        priceEffectiveFrom: '2027-01-01'
+        priceEffectiveFrom: '2027-01-01',
+        priceChangeRightsReserved: true,
+        priceNotice: 'Hinnat ovat voimassa 1.1.2027 alkaen. LinnaGym pidättää oikeuden hinnanmuutoksiin.'
       },
       customer: {
         name: customerName,
@@ -417,7 +419,7 @@
       `Osoite: ${payload.customer.profile.streetAddress}, ${payload.customer.profile.postalCode} ${payload.customer.profile.city}`,
       `Sopimus: ${payload.contract.title}`,
       `Alkamispäivä: ${formatFinnishIsoDate(payload.contract.startsOn)} (1. jakso ${payload.contract.firstPeriod})`,
-      `Hinta: ${formatCents(line.grossCents)} / ${line.unit} (sis. ALV ${VAT_RATE_LABEL}, netto ${formatCents(line.netCents)})`,
+      `Hinta: ${formatCents(line.grossCents)} / ${line.unit} (sis. ALV ${VAT_RATE_LABEL}, netto ${formatCents(line.netCents)} — voimassa 1.1.2027 alk., oikeus hinnanmuutoksiin pidätetään)`,
       `Laskutus: ${DELIVERY_LABELS[payload.contract.defaultDeliveryMethod] || payload.contract.defaultDeliveryMethod}, maksuehto ${payload.contract.dueDays} pv`,
       `Allekirjoittaja: ${payload.netvisorSign.signers[0].name} (vahva sähköinen allekirjoitus)`
     ].join('\n');

@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css?v=7">
   <script src="./js/main.js?v=7" defer></script>
-  <script src="./js/linnagym-application.js?v=7" defer></script>
+  <script src="./js/linnagym-application.js?v=8" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link visually-hidden">Siirry pääsisältöön</a>
@@ -119,16 +119,16 @@
             <span class="heritage-stat__label">Joustavat treeniajat vuoden jokaisena päivänä</span>
           </li>
           <li class="heritage-stat">
+            <span class="heritage-stat__value">Kuukausi tai vuosi</span>
+            <span class="heritage-stat__label">Valitse kuukausijäsenyys tai vuosijäsenyys (2 kk veloituksetta)</span>
+          </li>
+          <li class="heritage-stat">
             <span class="heritage-stat__value">Sähköinen sopimus</span>
             <span class="heritage-stat__label">Helppo verkkohakemus ja sähköinen allekirjoitus</span>
           </li>
           <li class="heritage-stat">
-            <span class="heritage-stat__value">15 € / kk · 150 € / v</span>
-            <span class="heritage-stat__label">Aurinkolinnan asukkaille ja osakkaille (1.1.2027 alkaen)</span>
-          </li>
-          <li class="heritage-stat">
-            <span class="heritage-stat__value">19 € / kk · 190 € / v</span>
-            <span class="heritage-stat__label">Muille Kruunun alueen asukkaille (1.1.2027 alkaen)</span>
+            <span class="heritage-stat__value">Aurinkolinna &amp; Kruunu</span>
+            <span class="heritage-stat__label">Rauhallinen lähikuntosali talon ja lähialueen asukkaille</span>
           </li>
         </ul>
       </div>
@@ -176,7 +176,7 @@
                 </tbody>
               </table>
             </div>
-            <p class="text-muted mt-1"><small>Hinnat voimassa 1.1.2027 alkaen.</small></p>
+            <p class="text-muted mt-1"><small>Nämä hinnat ovat voimassa 1.1.2027 alkaen (sis. ALV). LinnaGym pidättää oikeuden hinnanmuutoksiin.</small></p>
           </div>
 
           <div>
@@ -319,31 +319,31 @@
             <div class="booking-step">
               <div class="booking-step__head">
                 <span class="booking-step__num">1</span>
-                <h3>Valitse jäsenyys ja laskutusjakso</h3>
+                <h3>Valitse kuukausi- tai vuosijäsenyys</h3>
               </div>
 
               <div class="form-grid">
                 <fieldset class="radio-group">
-                  <legend>Asiakasryhmä (hinnat 1.1.2027 alkaen, sis. ALV 13,5 %)</legend>
+                  <legend>Jäsenyysjakso</legend>
                   <div class="radio-option">
-                    <input type="radio" id="gym-tier-resident" name="asiakasryhma" value="resident" checked>
-                    <label for="gym-tier-resident">Aurinkolinnan asukas tai osakas (15 €/kk tai 150 €/vuosi)</label>
+                    <input type="radio" id="gym-cycle-monthly" name="laskutusjakso" value="monthly" checked>
+                    <label for="gym-cycle-monthly">Kuukausijäsenyys — toistaiseksi voimassa oleva kuukausilaskutus</label>
                   </div>
                   <div class="radio-option">
-                    <input type="radio" id="gym-tier-kruunu" name="asiakasryhma" value="kruunu">
-                    <label for="gym-tier-kruunu">Kruunun alueen asukas (19 €/kk tai 190 €/vuosi)</label>
+                    <input type="radio" id="gym-cycle-annual" name="laskutusjakso" value="annual">
+                    <label for="gym-cycle-annual">Vuosijäsenyys — laskutus kerran vuodessa (2 kk veloituksetta)</label>
                   </div>
                 </fieldset>
 
                 <fieldset class="radio-group">
-                  <legend>Laskutusjakso</legend>
+                  <legend>Asiakasryhmä</legend>
                   <div class="radio-option">
-                    <input type="radio" id="gym-cycle-monthly" name="laskutusjakso" value="monthly" checked>
-                    <label for="gym-cycle-monthly">Kuukausilaskutus (15 € / 19 € / kk, toistaiseksi voimassa)</label>
+                    <input type="radio" id="gym-tier-resident" name="asiakasryhma" value="resident" checked>
+                    <label for="gym-tier-resident">Aurinkolinnan asukas tai osakas</label>
                   </div>
                   <div class="radio-option">
-                    <input type="radio" id="gym-cycle-annual" name="laskutusjakso" value="annual">
-                    <label for="gym-cycle-annual">Vuosilaskutus (150 € / 190 € / vuosi — 2 kk veloituksetta)</label>
+                    <input type="radio" id="gym-tier-kruunu" name="asiakasryhma" value="kruunu">
+                    <label for="gym-tier-kruunu">Kruunun alueen asukas</label>
                   </div>
                 </fieldset>
 
@@ -490,8 +490,8 @@
             <div class="booking-summary">
               <h3>Hakemuksen yhteenveto</h3>
               <div class="summary-meta">
+                <div>Jäsenyys: <strong id="gym-summary-cycle">—</strong></div>
                 <div>Ryhmä: <strong id="gym-summary-tier">—</strong></div>
-                <div>Jakso: <strong id="gym-summary-cycle">—</strong></div>
                 <div>Alkaa: <strong id="gym-summary-start">—</strong></div>
                 <div>1. laskutusjakso: <strong id="gym-summary-period">—</strong></div>
                 <div>Laskutus: <strong id="gym-summary-delivery">—</strong></div>
@@ -503,6 +503,10 @@
                 <span class="summary-total__label">Hinta (sis. ALV)</span>
                 <span id="gym-summary-total" class="summary-total__val">—</span>
               </div>
+
+              <p class="summary-alt-link" style="margin-bottom: 1rem;">
+                Hinnat ovat voimassa 1.1.2027 alkaen. LinnaGym pidättää oikeuden hinnanmuutoksiin.
+              </p>
 
               <div class="direct-perk">
                 <strong>Näin liittyminen etenee:</strong> Hakemuksesi siirtyy Room4u Oy:n sopimusjärjestelmään.
